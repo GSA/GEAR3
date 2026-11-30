@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -21,8 +21,8 @@ describe('TableComponent', () => {
       'TableService',
       ['updateReportTableData', 'updateReportTableDataReadyStatus', 'updateReportDataTableFilterKey'],
       {
-        reportTableData$: NEVER,
-        reportTableDataReady$: NEVER
+        reportTableData$: of([]),
+        reportTableDataReady$: of(true)
       }
     );
 
@@ -47,6 +47,30 @@ describe('TableComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('resets the paginator to the filtered result count after a search', fakeAsync(() => {
+    const paginator = { first: 50, totalRecords: 3 } as Table;
+    component['dt'] = paginator;
+    component.tableCols = [{ field: 'Name', header: 'Name' }];
+    component.originalTableData = [
+      { Name: 'Node.js' },
+      { Name: 'Node.js LTS' },
+      { Name: 'Other' }
+    ];
+    component.tableData = [...component.originalTableData];
+    component.first = 50;
+
+    component.onTableSearch('node.js');
+
+    expect(component.tableData.map(row => row.Name)).toEqual(['Node.js', 'Node.js LTS']);
+    expect(component.first).toBe(0);
+    expect(component.hasMultiplePages).toBeFalse();
+
+    tick();
+
+    expect(paginator.first).toBe(0);
+    expect(paginator.totalRecords).toBe(2);
+  }));
 
   it('ranks IT Standard Name matches above secondary description matches', () => {
     const paginator = { sortField: 'Name' } as Table;
