@@ -90,6 +90,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       header: 'IT Standard Name',
       isSortable: false,
       showColumn: true,
+      isKeyField: true,
     },{
       field: 'Description',
       header: 'Description',

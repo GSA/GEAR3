@@ -69,6 +69,7 @@ export class FismaComponent implements OnInit {
       field: 'Name',
       header: 'System Name',
       isSortable: true,
+      isKeyField: true,
     },
     {
       field: 'Status',

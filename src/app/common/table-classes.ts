@@ -9,7 +9,8 @@ export interface Column {
   class?: string,
   style?: { [key: string]: string },
   formatter?: Function,
-  titleTooltip?: string
+  titleTooltip?: string,
+  isKeyField?: boolean
 }
 
 export interface ExportColumn {

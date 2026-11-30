@@ -49,6 +49,7 @@ export class WebsiteServiceCategoryComponent implements OnInit {
       field: 'name',
       header: 'Name',
       isSortable: true,
+      isKeyField: true,
       style: { 'width': '120px' },
     },
     {

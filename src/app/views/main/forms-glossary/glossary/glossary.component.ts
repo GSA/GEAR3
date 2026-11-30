@@ -23,7 +23,8 @@ export class GlossaryComponent implements OnInit {
   tableCols: Column[] = [{
     field: 'Term',
     header: 'Term',
-    isSortable: true
+    isSortable: true,
+    isKeyField: true
   },
   {
     field: 'Definition',

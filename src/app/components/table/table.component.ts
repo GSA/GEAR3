@@ -557,6 +557,14 @@ export class TableComponent implements OnInit, OnChanges, OnDestroy {
 
     const searchTerm = keyword.toLowerCase().trim();
     const searchableColumns = this.tableCols.filter(col => col.field && col.showColumn !== false);
+
+    // Score tiers (key-field matches always outrank secondary-field matches):
+    //   Key exact match:     3 * N + 2
+    //   Key partial match:   2 * N + 1 + 1/(index+1)
+    //   Other exact match:   N + 1
+    //   Other partial match: 1/(index+1)
+    // where N = dataset length, ensuring tier separation regardless of N.
+    const N = this.originalTableData.length;
     
     // Search within the filtered/tab-selected data (originalTableData), not all data
     const rankedData = this.originalTableData.map(item => {
@@ -567,13 +575,16 @@ export class TableComponent implements OnInit, OnChanges, OnDestroy {
         if (!value) return;
         
         const stringValue = String(value).toLowerCase();
-        
+        const isKey = !!col.isKeyField;
+
         if (stringValue === searchTerm) {
-          maxScore = Math.max(maxScore, this.originalTableData.length + 1);
+          const score = isKey ? 3 * N + 2 : N + 1;
+          maxScore = Math.max(maxScore, score);
         } else {
           const index = stringValue.indexOf(searchTerm);
           if (index !== -1) {
-            maxScore = Math.max(maxScore, 1 / (index + 1));
+            const score = isKey ? 2 * N + 1 + 1 / (index + 1) : 1 / (index + 1);
+            maxScore = Math.max(maxScore, score);
           }
         }
       });

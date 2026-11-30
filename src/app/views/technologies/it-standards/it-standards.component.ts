@@ -276,6 +276,7 @@ export class ItStandardsComponent implements OnInit {
         header: 'IT Standard Name',
         isSortable: true,
         showColumn: true,
+        isKeyField: true,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'IT Standard Name')
       },
       {

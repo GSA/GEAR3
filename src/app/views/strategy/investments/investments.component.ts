@@ -116,6 +116,7 @@ export class InvestmentsComponent implements OnInit {
           field: 'Name',
           header: 'Investment Name',
           isSortable: true,
+          isKeyField: true,
         },
         {
           field: 'Description',
@@ -208,6 +209,7 @@ export class InvestmentsComponent implements OnInit {
           field: 'Name',
           header: 'Investment Name',
           isSortable: true,
+          isKeyField: true,
         },
         {
           field: 'Total_Spend_PY',
@@ -252,6 +254,7 @@ export class InvestmentsComponent implements OnInit {
           field: 'Name',
           header: 'Investment Name',
           isSortable: true,
+          isKeyField: true,
         },
         {
           field: 'Total_Spend_CY',
@@ -296,6 +299,7 @@ export class InvestmentsComponent implements OnInit {
           field: 'Name',
           header: 'Investment Name',
           isSortable: true,
+          isKeyField: true,
         },
         {
           field: 'Total_Spend_BY',

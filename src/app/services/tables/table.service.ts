@@ -810,6 +810,7 @@ export class TableService {
   public getFilteredSearchData(filteredData, keyword, tableCols): any {
     if(keyword && keyword.length > 0) {
       const searchableColumns = tableCols.filter(col => col.field && col.showColumn !== false);
+      const N = filteredData.length;
       const rankedData = filteredData.map(item => {
         let maxScore = 0;
         
@@ -818,13 +819,16 @@ export class TableService {
           if (!value) return;
           
           const stringValue = String(value).toLowerCase();
-          
+          const isKey = !!col.isKeyField;
+
           if (stringValue === keyword) {
-            maxScore = Math.max(maxScore, filteredData.length + 1);
+            const score = isKey ? 3 * N + 2 : N + 1;
+            maxScore = Math.max(maxScore, score);
           } else {
             const index = stringValue.indexOf(keyword);
             if (index !== -1) {
-              maxScore = Math.max(maxScore, 1 / (index + 1));
+              const score = isKey ? 2 * N + 1 + 1 / (index + 1) : 1 / (index + 1);
+              maxScore = Math.max(maxScore, score);
             }
           }
         });

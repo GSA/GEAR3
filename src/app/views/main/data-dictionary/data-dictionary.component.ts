@@ -34,7 +34,8 @@ export class DataDictionaryComponent implements OnInit {
   {
     field: 'Term',
     header: 'Term',
-    isSortable: true
+    isSortable: true,
+    isKeyField: true
   },
   {
     field: 'TermDefinition',

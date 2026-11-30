@@ -41,6 +41,7 @@ export class TechCategoriesComponent implements OnInit {
       field: 'Name',
       header: 'Name',
       isSortable: true,
+      isKeyField: true,
     },
     {
       field: 'Area',

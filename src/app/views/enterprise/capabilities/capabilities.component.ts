@@ -50,6 +50,7 @@ export class CapabilitiesComponent implements OnInit {
       field: 'Name',
       header: 'Capability Name',
       isSortable: true,
+      isKeyField: true,
     },
     {
       field: 'Description',

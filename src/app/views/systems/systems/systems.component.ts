@@ -141,6 +141,7 @@ export class SystemsComponent implements OnInit, OnDestroy {
           field: 'Name',
           header: 'System Name',
           isSortable: true,
+          isKeyField: true,
           titleTooltip: this.getTooltip('System Name')
         },
         {
@@ -271,6 +272,7 @@ export class SystemsComponent implements OnInit, OnDestroy {
           field: 'Name',
           header: 'System Name',
           isSortable: true,
+          isKeyField: true,
           titleTooltip: this.getTooltip('System Name')
         },
         {

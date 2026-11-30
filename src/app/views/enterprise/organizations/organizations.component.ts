@@ -46,6 +46,7 @@ export class OrganizationsComponent implements OnInit {
       field: 'Name',
       header: 'Organization Name',
       isSortable: true,
+      isKeyField: true,
     },
     {
       field: 'SSOName',

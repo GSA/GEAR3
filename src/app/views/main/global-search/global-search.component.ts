@@ -37,7 +37,8 @@ export class GlobalSearchComponent implements OnInit {
     this.tableCols = [{
       field: 'Name',
       header: 'Item Name',
-      isSortable: true
+      isSortable: true,
+      isKeyField: true
     },
     {
       field: 'Description',

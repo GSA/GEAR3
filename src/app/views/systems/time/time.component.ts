@@ -68,6 +68,7 @@ export class TimeComponent implements OnInit {
       field: 'System Name',
       header: 'System Name',
       isSortable: true,
+      isKeyField: true,
     },
     {
       field: 'FY',

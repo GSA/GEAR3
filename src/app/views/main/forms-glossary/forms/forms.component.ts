@@ -22,7 +22,8 @@ export class FormsComponent implements OnInit {
   tableCols: Column[] = [{
     field: 'Title',
     header: 'Title',
-    isSortable: true
+    isSortable: true,
+    isKeyField: true
   },
   {
     field: 'Description',

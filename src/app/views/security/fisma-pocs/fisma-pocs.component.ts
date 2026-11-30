@@ -40,6 +40,7 @@ export class FismaPocsComponent implements OnInit {
       field: 'Name',
       header: 'System Name',
       isSortable: true,
+      isKeyField: true,
     },
     {
       field: 'FIPS_Impact_Level',

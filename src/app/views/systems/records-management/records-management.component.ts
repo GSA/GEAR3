@@ -56,6 +56,7 @@ export class RecordsManagementComponent implements OnInit {
       field: 'Record_Item_Title',
       header: 'Record Title',
       isSortable: true,
+      isKeyField: true,
     },
     {
       field: 'Description',

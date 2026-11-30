@@ -73,6 +73,7 @@ export class WebsitesComponent implements OnInit {
             field: 'domain',
             header: 'Domain',
             isSortable: true,
+            isKeyField: true,
             titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'Domain')
           },
           {
