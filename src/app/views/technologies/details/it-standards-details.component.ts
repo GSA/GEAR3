@@ -187,11 +187,13 @@ export class ItStandardsDetailsComponent implements OnInit {
       field: 'Name',
       header: 'Name',
       isSortable: true,
+      style: { 'width': '20%' },
     },
     {
       field: 'Area',
       header: 'Area',
       isSortable: true,
+      style: { 'width': '15%' },
     },
     {
       field: 'Domain',
@@ -203,6 +205,7 @@ export class ItStandardsDetailsComponent implements OnInit {
       field: 'Description',
       header: 'Description',
       isSortable: true,
+      style: { 'width': '65%' },
       formatter: this.sharedService.formatDescription
     },
     {
