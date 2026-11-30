@@ -181,37 +181,44 @@ export class ItStandardsDetailsComponent implements OnInit {
       field: 'Id',
       header: 'Id',
       isSortable: true,
+      showColumn: false,
     },
     {
       field: 'Name',
       header: 'Name',
       isSortable: true,
+      style: { 'width': '20%' },
     },
     {
       field: 'Area',
       header: 'Area',
       isSortable: true,
+      style: { 'width': '15%' },
     },
     {
       field: 'Domain',
       header: 'Domain',
       isSortable: true,
+      showColumn: false,
     },
     {
       field: 'Description',
       header: 'Description',
       isSortable: true,
+      style: { 'width': '65%' },
       formatter: this.sharedService.formatDescription
     },
     {
       field: 'Level',
       header: 'Level',
       isSortable: true,
+      showColumn: false,
     },
     {
       field: 'Type',
       header: 'Type',
       isSortable: true,
+      showColumn: false,
     },
     {
       field: 'FEACode',
