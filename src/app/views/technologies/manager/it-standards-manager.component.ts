@@ -49,7 +49,7 @@ export class ItStandardsManagerComponent implements OnInit {
     itStandOpenSource: new FormControl(),
     itStandRITM: new FormControl(),
     itStandVendorOrg: new FormControl(),
-    itStandDeployment: new FormControl(null, [Validators.required]),
+    itStandDeployment: new FormControl([], [Validators.required, Validators.minLength(1)]),
     itStandGoldImg: new FormControl(),
     itStandGoldComment: new FormControl(),
     itStandAprvExp: new FormControl(),
@@ -424,7 +424,9 @@ export class ItStandardsManagerComponent implements OnInit {
         itStandOpenSource: openSource,
         itStandRITM: this.itStandard.RITM === 'null' ? '' : this.itStandard.RITM,
         itStandVendorOrg: this.itStandard.Vendor_Standard_Organization,
-        itStandDeployment: this.sharedService.findInArray(this.deploymentTypes, 'Name', this.itStandard.DeploymentType),
+        itStandDeployment: this.itStandard.DeploymentType
+          ? this.itStandard.DeploymentType.split(', ').map((name: string) => this.sharedService.findInArray(this.deploymentTypes, 'Name', name.trim())).filter((id: any) => id != null)
+          : [],
         itStandGoldImg: goldImg,
         itStandGoldComment: this.itStandard.Gold_Image_Comment,
         itStandAprvExp: new Date(this.itStandard.ApprovalExpirationDate),
@@ -568,9 +570,11 @@ export class ItStandardsManagerComponent implements OnInit {
       this.itStandardsForm.value.itStandCriticalReview = +this.itStandardsForm.value.itStandCriticalReview;
       this.itStandardsForm.patchValue({itStandCriticalReview: +this.itStandardsForm.value.itStandCriticalReview});
 
-      // Deployment
-      this.itStandardsForm.value.itStandDeployment = +this.itStandardsForm.value.itStandDeployment;
-      this.itStandardsForm.patchValue({itStandDeployment: +this.itStandardsForm.value.itStandDeployment});
+      // Deployment (array of IDs)
+      if (this.itStandardsForm.value.itStandDeployment) {
+        this.itStandardsForm.value.itStandDeployment = this.itStandardsForm.value.itStandDeployment.map((d: any) => +d);
+        this.itStandardsForm.patchValue({itStandDeployment: this.itStandardsForm.value.itStandDeployment.map((d: any) => +d)});
+      }
 
       // Type
       this.itStandardsForm.value.itStandType = +this.itStandardsForm.value.itStandType;
@@ -986,7 +990,8 @@ export class ItStandardsManagerComponent implements OnInit {
   }
 
   changeDeploymentType() {
-    if(this.itStandardsForm.value.itStandDeployment === 6 || this.itStandardsForm.value.itStandDeployment === '6') {
+    const selected = this.itStandardsForm.value.itStandDeployment;
+    if (Array.isArray(selected) && (selected.includes(6) || selected.includes('6'))) {
       this.showAppBundleField = true;
     } else {
       this.showAppBundleField = false;
@@ -1017,7 +1022,7 @@ export class ItStandardsManagerComponent implements OnInit {
       itStandOpenSource: new FormControl(),
       itStandRITM: new FormControl(),
       itStandVendorOrg: new FormControl(),
-      itStandDeployment: new FormControl(null, [Validators.required]),
+      itStandDeployment: new FormControl([], [Validators.required, Validators.minLength(1)]),
       itStandGoldImg: new FormControl(),
       itStandGoldComment: new FormControl(),
       itStandAprvExp: new FormControl(),

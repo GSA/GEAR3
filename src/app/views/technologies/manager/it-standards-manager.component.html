@@ -282,13 +282,18 @@
                       </div>
                       <div class="data">
                         <label for="itStandDeployment" class="data-label">Deployment Type<span class="text-danger">*</span></label>
-                        <select class="form-control" [ngClass]="{'is-invalid': modalService.fieldValidCheck(itStandardsForm, 'itStandDeployment')}" id="itStandDeployment"
-                          formControlName="itStandDeployment" required (change)="changeDeploymentType()">
-                          @for (type of deploymentTypes; track type) {
-                            <option [value]="type.ID"
-                            [selected]="type.Name === itStandard.DeploymentType">{{ type.Name }}</option>
-                          }
-                        </select>
+                        <p-multiSelect
+                          id="itStandDeployment"
+                          [options]="deploymentTypes"
+                          formControlName="itStandDeployment"
+                          optionLabel="Name"
+                          optionValue="ID"
+                          placeholder="Select Deployment Type(s)"
+                          display="chip"
+                          [filter]="false"
+                          [showHeader]="false"
+                          [ngClass]="{'is-invalid': modalService.fieldValidCheck(itStandardsForm, 'itStandDeployment')}"
+                          (onChange)="changeDeploymentType()" />
                         @if (modalService.fieldValidCheck(itStandardsForm, 'itStandDeployment')) {
                           <div>
                             @if (itStandardsForm.controls['itStandDeployment'].errors.required) {
