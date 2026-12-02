@@ -190,8 +190,14 @@ export class ItStandardsComponent implements OnInit {
     this.filterTotals = totals;
   }
 
+  // Standards roll up by manufacturer + software product name (case/whitespace-insensitive),
+  // so e.g. "Adobe Acrobat Reader" and "Adobe Acrobat Pro" stay separate. Standards without
+  // a product name are not grouped with anything.
   private getProductKey(std: ITStandards): string {
-    return std.SoftwareProduct != null ? `p${std.SoftwareProduct}` : `s${std.ID}`;
+    const normalize = (v: string | null | undefined) => (v || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    const product = normalize(std.SoftwareProductName);
+    if (!product) return `s${std.ID}`;
+    return `p${normalize(std.ManufacturerName)}|${product}`;
   }
 
   private buildRollupRows(standards: ITStandards[]): ItStandardRollupRow[] {
