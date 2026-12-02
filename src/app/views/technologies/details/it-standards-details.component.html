@@ -136,8 +136,10 @@
                   </span>
                 </label>
                 <span class="data-icon-container">
-                  <i [ngClass]="getDeploymentTypeIcon(detailsData.DeploymentType)"></i>
-                  {{detailsData.DeploymentType}}
+                  @for (deployType of getDeploymentTypeList(detailsData.DeploymentType); track deployType; let last = $last) {
+                    <i [ngClass]="getDeploymentTypeIcon(deployType)"></i>
+                    {{deployType}}@if (!last) {, }
+                  }
                 </span>
               </div>
               @if (detailsData.OperatingSystems) {

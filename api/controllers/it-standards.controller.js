@@ -138,6 +138,14 @@ exports.update = (req, res) => {
         });
       }
 
+      // Update Deployment Types
+      query += removeSavedDeploymentTypes(techId);
+      if(data.itStandDeployment && data.itStandDeployment.length > 0) {
+        data.itStandDeployment.forEach(d => {
+          query += saveDeploymentType(techId, d);
+        });
+      }
+
       // var logStatement = `insert into gear_log.event (Event, User, DTG) values ('update IT Standard: ${query.replace(/'/g, '')}', '${req.headers.requester}', now());`;
       // res = ctrl.sendQuery(query + ' ' + logStatement, 'update IT Standard', res); //removed sendQuery_cowboy reference
       res = ctrl.sendQuery(query, 'update IT Standard', res);
@@ -217,6 +225,14 @@ exports.createAdvanced = (req, res) => {
       if(data.itStandCategory && data.itStandCategory.length > 0) {
         data.itStandCategory.forEach(c => {
           query += saveCategories(techId, c);
+        });
+      }
+
+      // Update Deployment Types
+      query += removeSavedDeploymentTypes(techId);
+      if(data.itStandDeployment && data.itStandDeployment.length > 0) {
+        data.itStandDeployment.forEach(d => {
+          query += saveDeploymentType(techId, d);
         });
       }
 
@@ -346,6 +362,14 @@ function saveAppBundles(techId, appBundle) {
   saveString += `INSERT INTO obj_technology_app_bundle (Keyname) VALUES (${escape(String(appBundle.Name))}); `;
   saveString += `INSERT INTO zk_technology_app_bundle (obj_technology_app_bundle_Id, obj_technology_Id) VALUES (LAST_INSERT_ID(), ${escape(techId)}); `;
   return saveString;
+}
+
+// Remove and Save Deployment Types
+function removeSavedDeploymentTypes(techId) {
+  return `DELETE FROM zk_technology_deployment_type WHERE obj_technology_Id=${escape(techId)};`;
+}
+function saveDeploymentType(techId, deploymentTypeId) {
+  return `INSERT INTO zk_technology_deployment_type (obj_technology_Id, obj_deployment_type_Id) VALUES (${escape(techId)}, ${escape(deploymentTypeId)});`;
 }
 
 function saveCustomManufacturer(techId, manufacturer) {
@@ -541,7 +565,6 @@ function updateData(techId, data) {
             \`508_exception_link\`            = ${escape(textOrNull(data.itStand508ExceptionLink))},
             Available_through_Myview          = ${escape(String(data.itStandMyView))},
             Vendor_Standard_Organization      = ${escape(textOrNull(data.itStandVendorOrg))},
-            obj_deployment_type_Id            = ${escape(data.itStandDeployment)},
             Approved_Status_Expiration_Date   = ${escape(textOrNull(data.itStandAprvExp))},
             attestation_required              = ${escape(data.itStandReqAtte)},
             attestation_link                  = ${escape(textOrNull(data.itStandAtteLink))},
@@ -588,7 +611,6 @@ function saveData(data) {
             \`508_exception_link\`,
             Available_through_Myview,
             Vendor_Standard_Organization,
-            obj_deployment_type_Id,
             Approved_Status_Expiration_Date,
             attestation_required,
             attestation_link,
@@ -618,7 +640,6 @@ function saveData(data) {
            ${escape(textOrNull(data.itStand508ExceptionLink))},
            ${escape(String(data.itStandMyView))},
            ${escape(textOrNull(data.itStandVendorOrg))},
-           ${escape(data.itStandDeployment)},
            ${escape(textOrNull(data.itStandAprvExp))},
            ${escape(data.itStandReqAtte)},
            ${escape(textOrNull(data.itStandAtteLink))},
