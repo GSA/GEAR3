@@ -367,11 +367,18 @@ export class SharedService {
 
   //// Deployment Type Formatter
   public formatDeploymentType(value: any, row: any) {
-    if(!value) return '-';
-    else if(value === 'Desktop') return `<span><i class="fas fa-desktop"></i> ${value}</span>`;
-    else if(value === 'Mobile') return `<span><i class="fas fa-mobile-alt"></i> ${value}</span>`;
-    else if(value === 'Server') return `<span><i class="fas fa-server"></i> ${value}</span>`;
-    else return `<span><i class="fas fa-keyboard"></i> ${value}</span>`;
+    if (!value) return '-';
+    const getIcon = (type: string) => {
+      if (type === 'Desktop') return 'fas fa-desktop';
+      if (type === 'Mobile') return 'fas fa-mobile-alt';
+      if (type === 'Server') return 'fas fa-server';
+      return 'fas fa-keyboard';
+    };
+    return String(value).split(', ')
+      .map(t => t.trim())
+      .filter(t => t)
+      .map(t => `<span><i class="${getIcon(t)}"></i> ${t}</span>`)
+      .join('<br>');
   }
 
     //// Approved Versions Formatter

@@ -91,7 +91,8 @@ export class ItStandardsComponent implements OnInit {
 
     if(this.hasSelectedChips()) {
       this.itStandardsDataChipFilterted = this.itStandardsDataTabFilterted.filter(f => {
-        return this.selectedChips.includes(f.DeploymentType);
+        const types = f.DeploymentType ? f.DeploymentType.split(', ').map((t: string) => t.trim()) : [];
+        return this.selectedChips.some(chip => types.includes(chip));
       });
       this.tableService.updateReportTableData(this.itStandardsDataChipFilterted);
     } else {
@@ -129,7 +130,8 @@ export class ItStandardsComponent implements OnInit {
 
     if(this.hasSelectedChips()) {
       this.itStandardsDataChipFilterted = this.itStandardsDataTabFilterted.filter(f => {
-        return selectedChips.includes(f.DeploymentType);
+        const types = f.DeploymentType ? f.DeploymentType.split(', ').map((t: string) => t.trim()) : [];
+        return selectedChips.some(chip => types.includes(chip));
       });
       this.tableService.updateReportTableData(this.itStandardsDataChipFilterted);
       this.tableService.updateReportTableDataReadyStatus(true);
@@ -189,7 +191,10 @@ export class ItStandardsComponent implements OnInit {
 
   private updateTotals(): void {
     const filteredData = this.hasSelectedChips()
-      ? this.itStandardsData.filter(standard => this.selectedChips.includes(standard.DeploymentType))
+      ? this.itStandardsData.filter(standard => {
+          const types = standard.DeploymentType ? standard.DeploymentType.split(', ').map((t: string) => t.trim()) : [];
+          return this.selectedChips.some(chip => types.includes(chip));
+        })
       : this.itStandardsData;
 
     let approvedTotal = 0, deniedTotal = 0, retiredTotal = 0, otherTotal = 0;
