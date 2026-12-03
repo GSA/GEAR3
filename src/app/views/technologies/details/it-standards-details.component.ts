@@ -330,6 +330,11 @@ export class ItStandardsDetailsComponent implements OnInit {
     }
   }
 
+  public getDeploymentTypeList(deploymentType: string): string[] {
+    if (!deploymentType) return [];
+    return deploymentType.split(', ').map(t => t.trim());
+  }
+
   public getYesNoValue(value: string): string {
     if(value === 'T') {
       return 'Yes';

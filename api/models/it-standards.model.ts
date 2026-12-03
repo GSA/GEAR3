@@ -30,7 +30,7 @@ export class ITStandards {
   public Status: string = null;
   public CriticalReview: string = null;
   public CSCRMReview: string = null;
-  public DeploymentType: string = null;
+  public DeploymentType: string = null;  // GROUP_CONCAT of multiple values, comma-separated
   public StandardType: string = null;
   public POC: string = null;
   public Category: string = null;

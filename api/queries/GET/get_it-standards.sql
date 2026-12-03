@@ -34,7 +34,7 @@ SELECT
   obj_technology_status.Keyname                   AS Status,
   obj_technology_critical_review.Keyname          AS CriticalReview,
   obj_technology_cscrm_review.Keyname              AS CSCRMReview,
-  obj_deployment_type.Keyname                     AS DeploymentType,
+  GROUP_CONCAT(DISTINCT zk_dt.Keyname ORDER BY zk_dt.Keyname SEPARATOR ', ') AS DeploymentType,
   obj_standard_type.Keyname                       AS StandardType,
   obj_508_compliance_status.Keyname               AS ComplianceStatus,
   GROUP_CONCAT(DISTINCT  CONCAT_WS(', ', CONCAT(poc.FirstName, ' ', poc.LastName), poc.Email, org.Display_Name) SEPARATOR '; ')     AS POC,
@@ -50,7 +50,6 @@ FROM obj_technology AS tech
 LEFT JOIN obj_technology_status               ON tech.obj_technology_status_Id = obj_technology_status.Id
 LEFT JOIN obj_technology_critical_review      ON tech.obj_technology_critical_review_Id = obj_technology_critical_review.Id
 LEFT JOIN obj_technology_cscrm_review         ON tech.obj_technology_cscrm_review_Id = obj_technology_cscrm_review.Id
-LEFT JOIN obj_deployment_type                 ON tech.obj_deployment_type_Id = obj_deployment_type.Id
 LEFT JOIN obj_standard_type                   ON tech.obj_standard_type_Id = obj_standard_type.Id
 LEFT JOIN obj_508_compliance_status           ON tech.obj_508_compliance_status_Id = obj_508_compliance_status.Id
 
@@ -65,3 +64,6 @@ LEFT JOIN zk_technology_operating_system      ON tech.Id = zk_technology_operati
 LEFT JOIN obj_operating_system		AS OS	  ON zk_technology_operating_system.obj_operating_system_Id = OS.Id
 LEFT JOIN zk_technology_app_bundle			  ON tech.Id = zk_technology_app_bundle.obj_technology_Id
 LEFT JOIN obj_technology_app_bundle AS BUNDLE ON zk_technology_app_bundle.obj_technology_app_bundle_Id = BUNDLE.Id
+
+LEFT JOIN zk_technology_deployment_type       ON tech.Id = zk_technology_deployment_type.obj_technology_Id
+LEFT JOIN obj_deployment_type        AS zk_dt ON zk_technology_deployment_type.obj_deployment_type_Id = zk_dt.Id
