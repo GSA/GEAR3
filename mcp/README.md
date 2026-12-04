@@ -192,7 +192,9 @@ answered from GEAR's curated Technology Reference Model mappings, not from
 keyword search. `list_software_by_category` resolves a technology type (e.g.
 "low code/no code", "web server", "programming language") to its TRM category
 and returns the complete set of IT standards GEAR classifies under it, via
-`/api/trm/get/relatedITStandards/:id`.
+`/api/trm/get/relatedITStandards/:id`. Normalize common terminology to the
+catalog category where needed; for example, "relational database management
+systems" maps to the TRM category "Relational DBMS".
 
 Keyword search is actively wrong for these questions: searching "low code no
 code" returns editors, scanners, and CI tools whose descriptions merely contain
@@ -214,12 +216,29 @@ at the Category level, so requesting an Area sets `includeChildren` to roll up
 its children. Category names are singular in the data ("Programming Language"),
 so matching also compares a singularized form of the query.
 
+For compound capability questions, a miss on the user's full phrase is not the
+end of the lookup. Check the relevant existing TRM categories individually
+with `list_software_by_category` and report each authoritative list separately.
+For example, "data visualization and reporting" should be checked against
+"Data Analytics", "Dashboard/Scorecard Tools", and "Business Intelligence
+Platforms" rather than answered with a list of hypothetical categories and a
+question asking the user to choose. The returned status can establish whether a
+product is Approved; only call it open-source if the GEAR result provides
+evidence of that license.
+
 ## Semantic (vector) search
 
 `search_gear` and `find_system` combine GEAR's keyword FULLTEXT search with
 semantic search over embeddings of GEAR's records, so plain-English questions
 ("what do we use for ticketing?") match on meaning rather than only on literal
 word overlap.
+
+`get_software_approval` uses that same hybrid inventory search when a direct
+name match finds no IT Standard. It resolves Technology search hits back to the
+IT Standards List before reporting status or dates, and keeps an explicitly
+requested major version scoped to that version. This helps queries such as
+"Node.js v22" find a catalog entry named "Node.js 22.x" without treating a
+different major release as a match.
 
 ### How results are ranked
 
@@ -463,6 +482,26 @@ reply must contain, the expected tool chain, and `Must_Not_Contain` for known
 hallucinations (e.g. `Flosum` for the low-code/no-code question). It is separate
 from `ai_log` because `ai_log` has many responses per question, while the gold
 answer belongs to the question.
+
+Include this category lookup as a regression question: "What are the approved
+software standards for relational database management systems?" The expected
+response should identify the "Relational DBMS" TRM category and list its mapped
+standards, retrieved with `list_software_by_category`; it must not claim there
+is no category or substitute keyword-search matches.
+
+Also test: "What is the end-of-life (EOL) or sunset date for Node.js v22?"
+The expected response must find the matching IT Standards record through hybrid
+search if direct name matching misses, report its catalog approval status and
+EOL date, and must not state that the release was not submitted for review.
+
+Also test: "Are there approved open-source frameworks available for enterprise
+data visualization and reporting?" Check the full phrase first, then query
+"Data Analytics", "Dashboard/Scorecard Tools", and "Business Intelligence
+Platforms" separately if it has no direct TRM category. Report the returned
+products and their exact statuses by category; do not make the user choose a
+category before checking. Do not claim open-source licensing unless the GEAR
+data supports it. The initial no-category result should continue to create a
+taxonomy-gap signal for the nightly human-reviewed recommendation workflow.
 
 The app never creates or alters tables. The `ai_log` review columns (`Source`,
 `Correct`, `Review_Notes`, `Reviewed_DTG`), its `ft_prompt` FULLTEXT index on

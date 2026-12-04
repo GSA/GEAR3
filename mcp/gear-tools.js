@@ -508,7 +508,37 @@ async function getSoftwareApproval({ name, limit }) {
   }
   const rows = await fetchItStandardsRows();
 
-  const { matches } = matchItStandards(rows, name);
+  let { matches } = matchItStandards(rows, name);
+  let matchMethod = 'name';
+  let semanticUsed = false;
+
+  if (!matches.length) {
+    const search = await searchGear({ keyword: name, limit: 50 });
+    semanticUsed = search.semanticUsed === true;
+
+    const versionMatch = name.match(/\bv(\d+)(?:\.\d+)*\b/i);
+    const versionPattern = versionMatch
+      ? new RegExp(`(?:^|[^a-z0-9])v?${versionMatch[1]}(?=$|[^0-9])`, 'i')
+      : null;
+    const rowsById = new Map(
+      rows.map((row) => [String(row.ID != null ? row.ID : row.Id), row])
+    );
+    matches = search.rows
+      .filter(
+        (hit) =>
+          hit.GEAR_Type === 'Technology' &&
+          (!versionPattern ||
+            versionPattern.test(
+              [hit.Name, rowsById.get(String(hit.Id))?.SoftwareReleaseName,
+                rowsById.get(String(hit.Id))?.SoftwareProductName]
+                .filter(Boolean)
+                .join(' ')
+            ))
+      )
+      .map((hit) => rowsById.get(String(hit.Id)))
+      .filter(Boolean);
+    if (matches.length) matchMethod = 'hybrid_search';
+  }
 
   const capped = capResults(matches.map(slimItStandard), limit || 15);
 
@@ -534,8 +564,8 @@ async function getSoftwareApproval({ name, limit }) {
   let note;
   if (capped.total === 0) {
     note =
-      `No IT standard matching "${name}" was found in the inventory. Tell the user it has not been ` +
-      `submitted for review (SRR); do not state an approval status and do not recommend specific ` +
+      `No IT standard matching "${name}" was found in the inventory by direct or hybrid search. ` +
+      `Do not state an approval status or claim a specific release is approved; do not recommend specific ` +
       `alternatives unless you call list_approved_software to get real ones. If the user then asks ` +
       `for product recommendations or an alternatives analysis, refer them to the Enterprise ` +
       `Architecture team at [ea@gsa.gov](mailto:ea@gsa.gov) instead of naming products yourself.`;
@@ -564,6 +594,8 @@ async function getSoftwareApproval({ name, limit }) {
 
   return {
     ...capped,
+    matchMethod,
+    semanticUsed,
     ...(notUsable ? { approvedAlternatives: alternatives } : {}),
     itStandardsContact: 'it-standards@gsa.gov',
     enterpriseArchitectureContact: 'ea@gsa.gov',
@@ -894,6 +926,11 @@ async function findTrmCategory(args = {}) {
   const term = name.toLowerCase().trim();
   // Compare ignoring separators so "low code", "low-code" and "lowcode" match.
   const loose = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const normalizeTerms = (s) =>
+    String(s || '')
+      .toLowerCase()
+      .replace(/\bdatabase management systems?\b/g, 'dbms');
+  const normalizedTerm = normalizeTerms(term);
   // TRM category names are singular ("Programming Language"), but users ask in
   // the plural. Without this, "programming languages" misses that category and
   // falls through to a weaker description match on a different one.
@@ -904,15 +941,18 @@ async function findTrmCategory(args = {}) {
       .join(' ');
   const looseTerm = loose(term);
   const looseSingularTerm = loose(singular(term));
+  const looseNormalizedTerm = loose(normalizeTerms(singular(normalizedTerm)));
 
   const score = (t) => {
     const n = String(t.Name || '').toLowerCase();
     const ln = loose(n);
     const lsn = loose(singular(n));
+    const looseNormalizedName = loose(normalizeTerms(singular(n)));
     const d = String(t.Description || '').toLowerCase();
     if (!n) return 0;
     if (n === term || ln === looseTerm) return 6;
     if (lsn === looseSingularTerm) return 6;
+    if (looseNormalizedName === looseNormalizedTerm) return 6;
     // acronym in parentheses, e.g. "Low-code/no-code (LCNC) Platform"
     const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     if (new RegExp(`\\(${esc}\\)`, 'i').test(n)) return 5;
@@ -1225,7 +1265,7 @@ const tools = [
   {
     name: 'get_software_approval',
     description:
-      "Look up a software product in GSA's IT Standards List and report whether it is approved for use at GSA. Returns matching entries with their approval Status (Approved, Denied, Retired, Pilot, Proposed, Exception), Category, manufacturer, and end-of-life/approval-expiration dates. Use this whenever the user searches for or asks about a specific software/technology's approval status.",
+      "Look up a software product or release in GSA's IT Standards List and report its approval status and recorded end-of-life / approval-expiration dates. If a direct name match fails, the tool uses GEAR's hybrid keyword/semantic inventory search and resolves Technology hits back to the authoritative IT Standards List. Use this for specific product approval and EOL/sunset-date questions.",
     parameters: {
       type: 'object',
       properties: {
@@ -1287,7 +1327,7 @@ const tools = [
   {
     name: 'list_software_by_category',
     description:
-      'Answer "what <KIND of> software is in the inventory?" - e.g. "what low code/no code software do we have", "what web servers are in the inventory", "which programming languages are approved". Resolves the technology TYPE to GEAR\'s Technology Reference Model category and returns the COMPLETE, AUTHORITATIVE list of software GEAR classifies under it. ALWAYS use this tool (never search_gear) for questions about a type/class/category of software. The returned list is exhaustive: report exactly the products in "rows" and NEVER add any other product, however related it seems. If trmCategory is null, GEAR has no such category - say so rather than substituting search results.',
+      'Answer "what <KIND of> software is in the inventory?" - e.g. "what low code/no code software do we have", "what web servers are in the inventory", "which programming languages are approved", or "approved software standards for relational database management systems". The latter is the TRM category "Relational DBMS"; resolve the spelled-out phrase to that category. Resolves the technology TYPE to GEAR\'s Technology Reference Model category and returns the COMPLETE, AUTHORITATIVE list of software GEAR classifies under it. ALWAYS use this tool (never search_gear) for questions about a type/class/category of software. The returned list is exhaustive: report exactly the products in "rows" and NEVER add any other product, however related it seems. If trmCategory is null, GEAR has no such category - say so rather than substituting search results.',
     parameters: {
       type: 'object',
       properties: {
