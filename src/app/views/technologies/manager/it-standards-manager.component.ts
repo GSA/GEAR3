@@ -107,6 +107,7 @@ export class ItStandardsManagerComponent implements OnInit {
   itStandCertify: boolean = false;
 
   anyServerError = false;
+  saveErrorMessage: string = '';
 
   operatingSystems: OperatingSystem[];
 
@@ -178,7 +179,7 @@ export class ItStandardsManagerComponent implements OnInit {
     // }.bind(this));
 
     // Reset Form Errors on any value update
-    this.itStandardsForm.valueChanges.subscribe(change=>{  this.anyServerError = false; });
+    this.itStandardsForm.valueChanges.subscribe(change=>{ this.anyServerError = false; this.saveErrorMessage = ''; });
 
     // Toggle required validator on 508 exception link based on compliance selection
     this.itStandardsForm.get('itStand508')?.valueChanges.subscribe(() => {
@@ -664,16 +665,30 @@ export class ItStandardsManagerComponent implements OnInit {
           switchMap(() => {
             return this.apiService.getOneITStandard(newId);
           })
-        ).subscribe(result => {
-          this.itStandDetailRefresh(result);
+        ).subscribe({
+          next: result => {
+            this.itStandDetailRefresh(result);
+          },
+          error: err => {
+            const body = err?.error;
+            this.saveErrorMessage = body?.message || 'There was a problem saving. Please try again or contact ea_planning@gsa.gov.';
+            this.anyServerError = true;
+          }
         });
       } else {
         this.apiService.updateITStandard(this.itStandard.ID, this.itStandardsForm.value).pipe(
           switchMap(() => {
             return this.apiService.getOneITStandard(this.itStandard.ID);
           })
-        ).subscribe(result => {
-          this.itStandDetailRefresh(result);
+        ).subscribe({
+          next: result => {
+            this.itStandDetailRefresh(result);
+          },
+          error: err => {
+            const body = err?.error;
+            this.saveErrorMessage = body?.message || 'There was a problem saving. Please try again or contact ea_planning@gsa.gov.';
+            this.anyServerError = true;
+          }
         });
       }
     }
@@ -1211,7 +1226,7 @@ export class ItStandardsManagerComponent implements OnInit {
     // }.bind(this));
 
     // Reset Form Errors on any value update
-    this.itStandardsForm.valueChanges.subscribe(change=>{  this.anyServerError = false; });
+    this.itStandardsForm.valueChanges.subscribe(change=>{ this.anyServerError = false; this.saveErrorMessage = ''; });
   }
 
   getCurrentSoftwareReleaseName(id: string) {

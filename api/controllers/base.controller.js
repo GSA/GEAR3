@@ -60,9 +60,16 @@ function buildQuery(conn, query, msg, response, postProcessFunc = null, params =
   const callback = (error, data) => {
     if (error) {
       console.log('DB Query Error while executing %s: ', msg, error);
-      response.status(501).json({
-        message: error.message || `DB Query Error while executing ${msg}`,
-      });
+      if (error.code === 'ER_DUP_ENTRY') {
+        response.status(409).json({
+          message: 'An entry with this name already exists in the IT Standards inventory. Please use a unique name.',
+          code: 'DUPLICATE_ENTRY'
+        });
+      } else {
+        response.status(501).json({
+          message: error.message || `DB Query Error while executing ${msg}`,
+        });
+      }
     } else {
       //console.log("Query Response: ", response);  // Debug
       if (typeof postProcessFunc === 'function') {
