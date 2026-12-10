@@ -5,9 +5,9 @@
       <app-button-overlay-panel buttonText="More Help" buttonIcon="far fa-question-circle" buttonIconPos="right">
         <b>Hover:</b> Hover over a circle next to a capabilities to see its description.
         In the pop-up window, select the <i class='far fa-file-alt'></i> icon to see additional information about the capabilities
-        or select the <i class='fa fa-times'></i> icon to close the window.
+        or select the <i class='fa fa-times'></i> icon to close the window. Drag the panel header to move it out of the way.
         <br><br>
-        <b>Select:</b> Select the circle next to a capabilities to see the next level of the capabilities.
+        <b>Select:</b> Select a capability title to open its details page, or select the circle next to it to see the next level of the capabilities.
         (Not all capabilities have another level).
         <br><br>
         <b>Search:</b> The search box below can search for any of the capabilities display names and expand the chart to the nodes that match.
@@ -24,19 +24,18 @@
   </div>
     <div class="capabilities-data-container">
     <!-- Detail Card -->
-    <div id="capDetail" class="card col-6 h-30">
-      <div id="capDetailheader" class="row card-header bg-royal-blue text-white my-auto">
-        <h4 id="capName" class="text-white custom-hover-cursor"></h4>
-        <div class="ml-auto">
+    <div id="capDetail" class="card tree-detail-panel">
+      <div id="capDetailheader" class="card-header tree-detail-panel-header">
+        <h5 id="capName" class="modal-title tree-detail-panel-title custom-hover-cursor"></h5>
+        <div class="tree-detail-panel-actions">
           <span id="capDetailLink" class="far fa-file-alt fa-lg" data-bs-toggle="tooltip"
             title="Select to view capability details"></span>
-          <span id="capDetailClose" class="fa fa-times fa-lg ml-3" data-bs-toggle="tooltip" title="Close this box"></span>
+          <span id="capDetailClose" class="fa fa-times fa-lg" data-bs-toggle="tooltip" title="Close this box"></span>
         </div>
       </div>
-      <div class="row card-body overflow-auto">
-        <h5>Capability Level: <span id="capLevel"></span></h5>
-        <br>
-        <span id="capDetailbody"></span>
+      <div class="card-body overflow-auto">
+        <p class="tree-detail-panel-meta">Capability Level: <span id="capLevel"></span></p>
+        <p id="capDetailbody" class="mb-0"></p>
       </div>
     </div>
 
