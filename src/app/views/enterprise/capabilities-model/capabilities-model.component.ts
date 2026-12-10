@@ -3,6 +3,8 @@ import * as d3 from 'd3';
 import { Component, ElementRef, OnInit, AfterViewInit, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
+import { getStickyTop, markTreeDetailPanelMoved, positionTreeDetailPanel, resetTreeDetailPanel, trackTreeDetailPanel } from '@common/tree-detail-panel';
+import { applyTreeViewState, getReturningTreeViewState, restoreTreeScroll, saveTreeViewState } from '@common/tree-view-state';
 import { ApiService } from '@services/apis/api.service';
 import { ModalsService } from '@services/modals/modals.service';
 import { PreviousRouteService } from '@services/previous-route/previous-route.service';
@@ -45,6 +47,7 @@ export class CapabilitiesModelComponent implements OnInit, AfterViewInit, OnDest
   private positionY = 0;
 
   private treemap: any;
+  private stopPanelTracking?: () => void;
   private vis: any;
 
   // Save selected node id
@@ -109,19 +112,30 @@ export class CapabilitiesModelComponent implements OnInit, AfterViewInit, OnDest
     const capDetail = d3.select(this.elementRef.nativeElement).select('#capDetail');
 
     // Attach mouse event listeners for dragging
-    capDetail.on('mousedown', (event) => this.dragStart(event));
+    capDetail.select('.card-header').on('mousedown', (event) => this.dragStart(event));
     d3.select(document).on('mousemove.capModel', (event) => this.drag(event));
     d3.select(document).on('mouseup.capModel', (event) => this.dragEnd(event));
 
     this.getCapData();
+    this.stopPanelTracking = trackTreeDetailPanel('capDetail', 'capSearchField', 'busCapGraph');
   }
 
   ngOnDestroy(): void {
+    this.stopPanelTracking?.();
     d3.select(document).on('mousemove.capModel', null);
     d3.select(document).on('mouseup.capModel', null);
     if (this.graphContainer) {
       d3.select(this.graphContainer.nativeElement).selectAll('svg').remove();
     }
+  }
+
+  private navigateToCapabilityDetails(capabilityId: number): void {
+    this.apiService.getOneCap(capabilityId).subscribe((data: any) => {
+      const qp: Record<string, any> = { fromPrevious: 'GSA Capabilities Model', originRoute: '/capabilities_model' };
+      if (this.searchKey) { qp['tableSearchTerm'] = this.searchKey; }
+      saveTreeViewState('capabilities_model', this.root, this.searchKey, document.getElementById('busCapGraph'));
+      this.router.navigate(['capabilities', data.ID], { queryParams: qp });
+    });
   }
 
   // Create Capability Model Graph
@@ -237,6 +251,17 @@ export class CapabilitiesModelComponent implements OnInit, AfterViewInit, OnDest
       // console.log("CapTree: ", this.capTree);  // Debug
       // Create graph after retrieving data and computing tree
       this.createGraph();
+
+      // Coming back from a detail page: reopen exactly the branches the user had open.
+      const savedView = getReturningTreeViewState('capabilities_model', this.previousRouteService, '/capabilities_model', '/capabilities/');
+      if (savedView) {
+        this.pendingSearchKey = null;
+        this.searchKey = savedView.searchKey;
+        const selected = applyTreeViewState(this.root, savedView);
+        this.finalSearchPath = selected.length ? selected : undefined;
+        this.update(null, this.root);
+        restoreTreeScroll(savedView, document.getElementById('busCapGraph'));
+      }
 
       // Restore pending search if user navigated back with a search term
       if (this.pendingSearchKey) {
@@ -408,13 +433,30 @@ export class CapabilitiesModelComponent implements OnInit, AfterViewInit, OnDest
           }
         }.bind(this)
       )
+      .attr('role', 'link')
+      .attr('tabindex', 0)
+      .attr('cursor', 'pointer')
+      .style('text-decoration', 'underline')
+      .on('click', (event, d) => {
+        event.stopPropagation();
+        this.navigateToCapabilityDetails(d.data.identity);
+      })
+      .on('keydown', (event, d) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          event.stopPropagation();
+          this.navigateToCapabilityDetails(d.data.identity);
+        }
+      })
 
       // Create white surrounding on text for easier reading over lines
       .clone(true)
       .lower()
       .attr('stroke-linejoin', 'round')
       .attr('stroke-width', 3)
-      .attr('stroke', 'white');
+      .attr('stroke', 'white')
+      .attr('pointer-events', 'none')
+      .attr('aria-hidden', 'true');
 
     // UPDATE
     var nodeUpdate = nodeEnter.merge(node);
@@ -463,6 +505,12 @@ export class CapabilitiesModelComponent implements OnInit, AfterViewInit, OnDest
           ); // Set Name
           d3.select('#capLevel').text(d.currentTarget.__data__.data.level); // Set Capability Level
           d3.select('#capDetailbody').text(d.currentTarget.__data__.data.description); // Set Body with description
+          positionTreeDetailPanel(
+            document.getElementById('capDetail'),
+            document.getElementById('capSearchField')?.closest('.input-group'),
+            document.getElementById('busCapGraph'),
+            (d.currentTarget as Element).closest('g.node')
+          );
 
           // d3.select("#busCapGraph")
           //   .style("transform", "translateY(13%)");   // Keeping this here in case the detail pane gets larger and needs to move
@@ -471,17 +519,7 @@ export class CapabilitiesModelComponent implements OnInit, AfterViewInit, OnDest
           this.selectedCap = d.currentTarget.__data__.data; // Save selected node id for links
 
           function handleClick() {
-            // Grab data for selected node
-            this.apiService
-              .getOneCap(this.selectedCap.identity)
-              .subscribe((data: any) => {
-                  // var capData = data[0];
-                  // this.tableService.capsTableClick(capData);
-                  const qp: Record<string, any> = { fromPrevious: 'GSA Capabilities Model', originRoute: '/capabilities_model' };
-                  if (this.searchKey) { qp['tableSearchTerm'] = this.searchKey; }
-                  this.router.navigate(['capabilities', data.ID], { queryParams: qp });
-                }
-              )
+            this.navigateToCapabilityDetails(this.selectedCap.identity);
           }
 
           // Detail Pane Controls
@@ -603,6 +641,7 @@ export class CapabilitiesModelComponent implements OnInit, AfterViewInit, OnDest
       d3.select('#capDetail')
         .style('visibility', 'hidden')
         .style('opacity', '0');
+      resetTreeDetailPanel(document.getElementById('capDetail'));
       d3.select('#busCapGraph').style('transform', null);
     });
   }; // End of update
@@ -694,6 +733,8 @@ export class CapabilitiesModelComponent implements OnInit, AfterViewInit, OnDest
 
     // Method to handle mouse down event
     dragStart(event): void {
+      if ((event.target as HTMLElement).closest('#capDetailLink, #capDetailClose')) return;
+
       this.dragging = true;
       this.initialMouseX = event.clientX;
       this.initialMouseY = event.clientY;
@@ -710,13 +751,16 @@ export class CapabilitiesModelComponent implements OnInit, AfterViewInit, OnDest
       if (this.dragging) {
         const dx = event.clientX - this.initialMouseX;
         const dy = event.clientY - this.initialMouseY;
-        this.positionX = this.initialElementX + dx;
-        this.positionY = this.initialElementY + dy;
+        const detail = d3.select(this.elementRef.nativeElement).select('#capDetail');
+        const bounds = (detail.node() as HTMLElement).getBoundingClientRect();
+        this.positionX = Math.min(Math.max(0, window.innerWidth - bounds.width), Math.max(0, this.initialElementX + dx));
+        this.positionY = Math.min(Math.max(getStickyTop(), window.innerHeight - bounds.height), Math.max(getStickyTop(), this.initialElementY + dy));
 
-        // Update position of capDetail using D3.js
-        d3.select(this.elementRef.nativeElement).select('#capDetail')
+        markTreeDetailPanelMoved(detail.node() as HTMLElement);
+        detail
           .style('visibility', 'visible')
           .style('opacity', '1')
+          .style('right', 'auto')
           .style('left', this.positionX + 'px')
           .style('top', this.positionY + 'px');
       }
