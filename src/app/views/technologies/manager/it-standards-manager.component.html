@@ -483,6 +483,13 @@
                                     </form>
                                   </div>
                                 </div>
+                                @if (saveErrorMessage) {
+                                  <div class="usa-alert usa-alert--error" role="alert">
+                                    <div class="usa-alert__body">
+                                      <p class="usa-alert__text">{{ saveErrorMessage }}</p>
+                                    </div>
+                                  </div>
+                                }
                                 <div class="bottom-info-bar">
                                   <div class="text-danger">* Required</div>
                                   @if (itStandard.ChangeDTG) {
