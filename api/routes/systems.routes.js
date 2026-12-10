@@ -45,4 +45,10 @@ router.route('/filter_totals')
 router.route('/decommissioned_system_totals')
   .get(sysCtrl.getDecommissionedSystemTotals);
 
+router.route('/it_standards_mapping')
+  .get(sysCtrl.getITStandardsMapping);
+
+router.route('/capabilities_mapping')
+  .get(sysCtrl.getCapabilitiesMapping);
+
 module.exports = router;

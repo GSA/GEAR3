@@ -267,3 +267,13 @@ exports.getDecommissionedSystemTotals = (req, res) => {
 
   res = ctrl.sendQuery(query, `Systems decommissioned totals`, res);
 };
+
+exports.getITStandardsMapping = (req, res) => {
+  var query = fs.readFileSync(path.join(__dirname, queryPath, 'GET/get_systems_it-standards_mapping.sql')).toString();
+  res = ctrl.sendQuery(query, 'Business systems to IT standards mapping', res);
+};
+
+exports.getCapabilitiesMapping = (req, res) => {
+  var query = fs.readFileSync(path.join(__dirname, queryPath, 'GET/get_systems_capabilities_mapping.sql')).toString();
+  res = ctrl.sendQuery(query, 'Business systems to capabilities mapping', res);
+};
