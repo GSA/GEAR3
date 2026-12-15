@@ -705,6 +705,11 @@ exports.getRelatedTRMS = (req, res) => {
   }
 };
 
+exports.getTRMMapping = (req, res) => {
+  var query = fs.readFileSync(path.join(__dirname, queryPath, 'GET/get_it-standards_trm_mapping.sql')).toString();
+  res = ctrl.sendQuery(query, 'IT Standards to TRM categories mapping', res);
+};
+
 exports.getFilterTotals = (req, res) => {
   var filterQueryBase = 'AND (';
   var filterQuery = '';
