@@ -48,6 +48,15 @@ export class PreviousRouteService {
     return this.getPreviousEntry()?.url ?? null;
   }
 
+  // Most recent history entry whose path differs from the given one (e.g. the page the user
+  // came from, whether or not the current page's own entry has been recorded yet).
+  public getMostRecentEntryExcluding(path: string): NavEntry | null {
+    for (let i = this.history.length - 1; i >= 0; i--) {
+      if (this.history[i].url.split('?')[0] !== path) return this.history[i];
+    }
+    return null;
+  }
+
   public getPreviousRouteWithoutParams(): string | undefined {
     const prev = this.getPreviousUrl();
     if (!prev) return undefined;

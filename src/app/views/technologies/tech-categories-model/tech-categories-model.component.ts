@@ -1,8 +1,10 @@
 import * as d3 from 'd3';
 
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
+import { getStickyTop, markTreeDetailPanelMoved, positionTreeDetailPanel, resetTreeDetailPanel, trackTreeDetailPanel } from '@common/tree-detail-panel';
+import { applyTreeViewState, getReturningTreeViewState, restoreTreeScroll, saveTreeViewState } from '@common/tree-view-state';
 import { ApiService } from '@services/apis/api.service';
 import { ModalsService } from '@services/modals/modals.service';
 import { PreviousRouteService } from '@services/previous-route/previous-route.service';
@@ -27,7 +29,7 @@ interface TRMTree {
     styleUrls: ['./tech-categories-model.component.scss'],
     standalone: false
 })
-export class TechCategoriesModelComponent implements OnInit {
+export class TechCategoriesModelComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('trmGraph') public graphContainer: ElementRef;
   private trms: any[] = [];
   private root: any = {};
@@ -45,6 +47,7 @@ export class TechCategoriesModelComponent implements OnInit {
   private positionY = 0;
 
   private treemap: any;
+  private stopPanelTracking?: () => void;
   private vis: any;
 
   // Save selected node id
@@ -108,9 +111,26 @@ export class TechCategoriesModelComponent implements OnInit {
     const trmDetail = d3.select(this.elementRef.nativeElement).select('#trmDetail');
 
     // Attach mouse event listeners for dragging
-    trmDetail.on('mousedown', (event) => this.dragStart(event));
-    d3.select(document).on('mousemove', (event) => this.drag(event));
-    d3.select(document).on('mouseup', (event) => this.dragEnd(event));
+    trmDetail.select('.card-header').on('mousedown', (event) => this.dragStart(event));
+    d3.select(document).on('mousemove.trmModel', (event) => this.drag(event));
+    d3.select(document).on('mouseup.trmModel', (event) => this.dragEnd(event));
+    this.stopPanelTracking = trackTreeDetailPanel('trmDetail', 'trmSearchField', 'trmGraph');
+  }
+
+  ngOnDestroy(): void {
+    this.stopPanelTracking?.();
+    d3.select(document).on('mousemove.trmModel', null);
+    d3.select(document).on('mouseup.trmModel', null);
+  }
+
+  private navigateToTRMDetails(trmId: number): void {
+    saveTreeViewState('tech_categories_model', this.root, this.searchKey, document.getElementById('trmGraph'));
+    this.router.navigate(['tech_categories', trmId], {
+      queryParams: {
+        fromPrevious: 'Technology Categories Model',
+        ...(this.searchKey ? { tableSearchTerm: this.searchKey } : {}),
+      },
+    });
   }
 
   // Create TRM Model Graph
@@ -181,6 +201,17 @@ export class TechCategoriesModelComponent implements OnInit {
       });
 
       this.createGraph();
+
+      // Coming back from a detail page: reopen exactly the branches the user had open.
+      const savedView = getReturningTreeViewState('tech_categories_model', this.previousRouteService, '/tech_categories_model', '/tech_categories/');
+      if (savedView) {
+        this.pendingSearchKey = null;
+        this.searchKey = savedView.searchKey;
+        const selected = applyTreeViewState(this.root, savedView);
+        this.finalSearchPath = selected.length ? selected : undefined;
+        this.update(null, this.root);
+        restoreTreeScroll(savedView, document.getElementById('trmGraph'));
+      }
 
       // Restore pending search if user navigated back with a search term
       if (this.pendingSearchKey) {
@@ -348,13 +379,30 @@ export class TechCategoriesModelComponent implements OnInit {
           }
         }.bind(this)
       )
+      .attr('role', 'link')
+      .attr('tabindex', 0)
+      .attr('cursor', 'pointer')
+      .style('text-decoration', 'underline')
+      .on('click', (event, d) => {
+        event.stopPropagation();
+        this.navigateToTRMDetails(d.data.identity);
+      })
+      .on('keydown', (event, d) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          event.stopPropagation();
+          this.navigateToTRMDetails(d.data.identity);
+        }
+      })
 
       // Create white surrounding on text for easier reading over lines
       .clone(true)
       .lower()
       .attr('stroke-linejoin', 'round')
       .attr('stroke-width', 3)
-      .attr('stroke', 'white');
+      .attr('stroke', 'white')
+      .attr('pointer-events', 'none')
+      .attr('aria-hidden', 'true');
 
     // UPDATE
     var nodeUpdate = nodeEnter.merge(node);
@@ -403,6 +451,12 @@ export class TechCategoriesModelComponent implements OnInit {
           ); // Set Name
           d3.select('#trmLevel').text(d.currentTarget.__data__.data.level); // Set TRM Level
           d3.select('#trmDetailbody').text(d.currentTarget.__data__.data.description); // Set Body with description
+          positionTreeDetailPanel(
+            document.getElementById('trmDetail'),
+            document.getElementById('trmSearchField')?.closest('.input-group'),
+            document.getElementById('trmGraph'),
+            (d.currentTarget as Element).closest('g.node')
+          );
 
           // d3.select("#busCapGraph")
           //   .style("transform", "translateY(13%)");   // Keeping this here in case the detail pane gets larger and needs to move
@@ -411,15 +465,7 @@ export class TechCategoriesModelComponent implements OnInit {
           this.selectedTRM = d.currentTarget.__data__.data; // Save selected node id for links
 
           function handleClick() {
-            // // Grab data for selected node
-            // this.apiService
-            //   .getOneCap(this.selectedCap.identity)
-            //   .subscribe((data: any) => {
-            //       // var capData = data[0];
-            //       // this.tableService.capsTableClick(capData);
-            this.router.navigate(['tech_categories', this.selectedTRM.identity], { queryParams: { fromPrevious: 'Technology Categories Model', ...(this.searchKey ? { tableSearchTerm: this.searchKey } : {}) } });
-            //     }
-            //   )
+            this.navigateToTRMDetails(this.selectedTRM.identity);
           }
 
           // Detail Pane Controls
@@ -541,6 +587,7 @@ export class TechCategoriesModelComponent implements OnInit {
       d3.select('#trmDetail')
         .style('visibility', 'hidden')
         .style('opacity', '0');
+      resetTreeDetailPanel(document.getElementById('trmDetail'));
       d3.select('#trmGraph').style('transform', null);
     });
   }; // End of update
@@ -633,6 +680,8 @@ export class TechCategoriesModelComponent implements OnInit {
 
     // Method to handle mouse down event
     dragStart(event): void {
+      if ((event.target as HTMLElement).closest('#trmDetailLink, #trmDetailClose')) return;
+
       this.dragging = true;
       this.initialMouseX = event.clientX;
       this.initialMouseY = event.clientY;
@@ -649,13 +698,16 @@ export class TechCategoriesModelComponent implements OnInit {
       if (this.dragging) {
         const dx = event.clientX - this.initialMouseX;
         const dy = event.clientY - this.initialMouseY;
-        this.positionX = this.initialElementX + dx;
-        this.positionY = this.initialElementY + dy;
+        const detail = d3.select(this.elementRef.nativeElement).select('#trmDetail');
+        const bounds = (detail.node() as HTMLElement).getBoundingClientRect();
+        this.positionX = Math.min(Math.max(0, window.innerWidth - bounds.width), Math.max(0, this.initialElementX + dx));
+        this.positionY = Math.min(Math.max(getStickyTop(), window.innerHeight - bounds.height), Math.max(getStickyTop(), this.initialElementY + dy));
 
-        // Update position of capDetail using D3.js
-        d3.select(this.elementRef.nativeElement).select('#trmDetail')
+        markTreeDetailPanelMoved(detail.node() as HTMLElement);
+        detail
           .style('visibility', 'visible')
           .style('opacity', '1')
+          .style('right', 'auto')
           .style('left', this.positionX + 'px')
           .style('top', this.positionY + 'px');
       }

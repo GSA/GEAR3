@@ -5,9 +5,9 @@
       <app-button-overlay-panel buttonText="More Help" buttonIcon="far fa-question-circle" buttonIconPos="right">
         <b>Hover:</b> Hover over a circle next to a technology category to see its description.
         In the pop-up window, select the <i class='far fa-file-alt'></i> icon to see additional information about the technology category
-        or select the <i class='fa fa-times'></i> icon to close the window.
+        or select the <i class='fa fa-times'></i> icon to close the window. Drag the panel header to move it out of the way.
         <br><br>
-        <b>Select:</b> Select the circle next to a technology category to see the next level of the technology category.
+        <b>Select:</b> Select a technology category title to open its details page, or select the circle next to it to see the next level of the technology category.
         (Not all technology categories have another level).
         <br><br>
         <b>Search:</b> The search box below can search for any of the technology category display names and expand the chart to the nodes that match.
@@ -30,19 +30,18 @@
   </div> -->
   <div class="trm-data-container">
     <!-- Detail Card -->
-    <div id="trmDetail" class="card col-6 h-30">
-      <div id="trmDetailheader" class="row card-header bg-royal-blue text-white my-auto">
-        <h4 id="trmName" class="text-white custom-hover-cursor"></h4>
-        <div class="ml-auto">
+    <div id="trmDetail" class="card tree-detail-panel">
+      <div id="trmDetailheader" class="card-header tree-detail-panel-header">
+        <h5 id="trmName" class="modal-title tree-detail-panel-title custom-hover-cursor"></h5>
+        <div class="tree-detail-panel-actions">
           <span id="trmDetailLink" class="far fa-file-alt fa-lg" data-bs-toggle="tooltip"
             title="Select to view technology category details"></span>
-          <span id="trmDetailClose" class="fa fa-times fa-lg ml-3" data-bs-toggle="tooltip" title="Close this box"></span>
+          <span id="trmDetailClose" class="fa fa-times fa-lg" data-bs-toggle="tooltip" title="Close this box"></span>
         </div>
       </div>
-      <div class="row card-body overflow-auto">
-        <h5>Technology Category Level: <span id="trmLevel"></span></h5>
-        <br>
-        <span id="trmDetailbody"></span>
+      <div class="card-body overflow-auto">
+        <p class="tree-detail-panel-meta">Technology Category Level: <span id="trmLevel"></span></p>
+        <p id="trmDetailbody" class="mb-0"></p>
       </div>
     </div>
 

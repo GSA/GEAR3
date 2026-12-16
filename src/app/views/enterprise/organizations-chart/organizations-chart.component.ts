@@ -3,6 +3,8 @@ import * as d3 from 'd3';
 import { Component, ElementRef, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
+import { getStickyTop, markTreeDetailPanelMoved, positionTreeDetailPanel, resetTreeDetailPanel, trackTreeDetailPanel } from '@common/tree-detail-panel';
+import { applyTreeViewState, getReturningTreeViewState, restoreTreeScroll, saveTreeViewState } from '@common/tree-view-state';
 import { ApiService } from '@services/apis/api.service';
 import { ModalsService } from '@services/modals/modals.service';
 import { PreviousRouteService } from '@services/previous-route/previous-route.service';
@@ -32,7 +34,13 @@ export class OrganizationsChartComponent implements OnInit, AfterViewInit, OnDes
   public highlightColor: string = '#ff4136';
 
   private treemap: any;
+  private stopPanelTracking?: () => void;
   private vis: any;
+  private dragging = false;
+  private initialMouseX = 0;
+  private initialMouseY = 0;
+  private initialElementX = 0;
+  private initialElementY = 0;
 
   // Save selected node id
   private selectedOrg: any;
@@ -89,13 +97,66 @@ export class OrganizationsChartComponent implements OnInit, AfterViewInit, OnDes
 
   ngAfterViewInit(): void {
     this.viewInitialized = true;
+    d3.select('#orgDetailheader').on('mousedown', (event) => this.dragStart(event as MouseEvent));
+    d3.select(document).on('mousemove.orgChart', (event) => this.drag(event as MouseEvent));
+    d3.select(document).on('mouseup.orgChart', () => this.dragEnd());
     this.getOrgData();
+    this.stopPanelTracking = trackTreeDetailPanel('orgDetail', 'orgSearchField', 'orgChart');
   }
 
   ngOnDestroy(): void {
+    this.stopPanelTracking?.();
+    d3.select(document).on('mousemove.orgChart', null);
+    d3.select(document).on('mouseup.orgChart', null);
     if (this.graphContainer?.nativeElement) {
       d3.select(this.graphContainer.nativeElement).selectAll('svg').remove();
     }
+  }
+
+  private dragStart(event: MouseEvent): void {
+    if ((event.target as HTMLElement).closest('#orgDetailLink, #orgDetailClose')) return;
+
+    this.dragging = true;
+    this.initialMouseX = event.clientX;
+    this.initialMouseY = event.clientY;
+
+    const detail = d3.select('#orgDetail');
+    const bounds = (detail.node() as HTMLElement).getBoundingClientRect();
+    this.initialElementX = bounds.left;
+    this.initialElementY = bounds.top;
+    detail.classed('grabbing', true);
+  }
+
+  private drag(event: MouseEvent): void {
+    if (!this.dragging) return;
+
+    const detail = d3.select('#orgDetail');
+    const bounds = (detail.node() as HTMLElement).getBoundingClientRect();
+    const maxX = Math.max(0, window.innerWidth - bounds.width);
+    const minY = getStickyTop();
+    const maxY = Math.max(minY, window.innerHeight - bounds.height);
+    const left = Math.min(maxX, Math.max(0, this.initialElementX + event.clientX - this.initialMouseX));
+    const top = Math.min(maxY, Math.max(minY, this.initialElementY + event.clientY - this.initialMouseY));
+
+    markTreeDetailPanelMoved(detail.node() as HTMLElement);
+    detail
+      .style('right', 'auto')
+      .style('left', `${left}px`)
+      .style('top', `${top}px`);
+  }
+
+  private dragEnd(): void {
+    this.dragging = false;
+    d3.select('#orgDetail').classed('grabbing', false);
+  }
+
+  private navigateToOrgDetails(orgId: number): void {
+    this.apiService.getOneOrg(String(orgId)).subscribe((data: any) => {
+      const qp: Record<string, any> = { fromPrevious: 'GSA Organizations Chart', originRoute: '/org_chart' };
+      if (this.searchKey) { qp['tableSearchTerm'] = this.searchKey; }
+      saveTreeViewState('org_chart', this.root, this.searchKey, document.getElementById('orgChart'));
+      this.router.navigate(['organizations', data.ID], { queryParams: qp });
+    });
   }
 
   // Create Org Chart
@@ -199,6 +260,17 @@ export class OrganizationsChartComponent implements OnInit, AfterViewInit, OnDes
       // console.log("OrgTree: ", this.orgTree);  // Debug
       // Create graph after retrieving data and computing tree
       this.createChart();
+
+      // Coming back from a detail page: reopen exactly the branches the user had open.
+      const savedView = getReturningTreeViewState('org_chart', this.previousRouteService, '/org_chart', '/organizations/');
+      if (savedView) {
+        this.pendingSearchKey = null;
+        this.searchKey = savedView.searchKey;
+        const selected = applyTreeViewState(this.root, savedView);
+        this.finalSearchPath = selected.length ? selected : undefined;
+        this.update(null, this.root);
+        restoreTreeScroll(savedView, document.getElementById('orgChart'));
+      }
 
       // Restore pending search if user navigated back with a search term
       if (this.pendingSearchKey) {
@@ -371,13 +443,30 @@ export class OrganizationsChartComponent implements OnInit, AfterViewInit, OnDes
           }
         }.bind(this)
       )
+      .attr('role', 'link')
+      .attr('tabindex', 0)
+      .attr('cursor', 'pointer')
+      .style('text-decoration', 'underline')
+      .on('click', (event, d) => {
+        event.stopPropagation();
+        this.navigateToOrgDetails(d.data.identity);
+      })
+      .on('keydown', (event, d) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          event.stopPropagation();
+          this.navigateToOrgDetails(d.data.identity);
+        }
+      })
 
       // Create white surrounding on text for easier reading over lines
       .clone(true)
       .lower()
       .attr('stroke-linejoin', 'round')
       .attr('stroke-width', 3)
-      .attr('stroke', 'white');
+      .attr('stroke', 'white')
+      .attr('pointer-events', 'none')
+      .attr('aria-hidden', 'true');
 
     // UPDATE
     var nodeUpdate = nodeEnter.merge(node);
@@ -423,6 +512,12 @@ export class OrganizationsChartComponent implements OnInit, AfterViewInit, OnDes
 
           // d3.select('#orgName').text(d.data.name); // Set Name
           d3.select('#orgName').text(d.currentTarget.__data__.data.name); // Set Name
+          positionTreeDetailPanel(
+            document.getElementById('orgDetail'),
+            document.getElementById('orgSearchField')?.closest('.input-group'),
+            document.getElementById('orgChart'),
+            (d.currentTarget as Element).closest('g.node')
+          );
 
           // d3.select("#orgChart")
           //   .style("transform", "translateY(13%)");   // Keeping this here in case the detail pane gets larger and needs to move
@@ -437,17 +532,7 @@ export class OrganizationsChartComponent implements OnInit, AfterViewInit, OnDes
           orgDetail.on(
             'click',
             function () {
-              // console.log("Selected Node: ", this.selectedOrg);  // Debug
-
-              // Grab data for selected node
-              this.apiService
-                .getOneOrg(this.selectedOrg.srcElement.__data__.data.identity)
-                .subscribe((data: any) => {
-                  // this.tableService.orgsTableClick(data);
-                  const qp: Record<string, any> = { fromPrevious: 'GSA Organizations Chart', originRoute: '/org_chart' };
-                  if (this.searchKey) { qp['tableSearchTerm'] = this.searchKey; }
-                  this.router.navigate(['organizations', data.ID], { queryParams: qp });
-                });
+              this.navigateToOrgDetails(this.selectedOrg.srcElement.__data__.data.identity);
             }.bind(this)
           );
         }.bind(this)
@@ -552,6 +637,7 @@ export class OrganizationsChartComponent implements OnInit, AfterViewInit, OnDes
       d3.select('#orgDetail')
         .style('visibility', 'hidden')
         .style('opacity', '0');
+      resetTreeDetailPanel(document.getElementById('orgDetail'));
       d3.select('#orgChart').style('transform', null);
     });
   }; // End of update

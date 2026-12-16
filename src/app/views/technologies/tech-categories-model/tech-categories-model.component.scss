@@ -2,10 +2,19 @@
   visibility: hidden;
   opacity: 0;
   position: fixed;
+  top: 12rem;
+  right: 3rem;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: 45vh;
+  overflow: hidden;
   z-index: 100;
-  -moz-transition: all 0.3s linear;
-  -webkit-transition: all 0.3s linear;
-  transition: all 0.3s linear;
+  transition: opacity 0.3s linear, visibility 0.3s linear;
+}
+
+#trmDetail .card-body {
+  max-height: 30vh;
+  margin: 0;
+  overflow-y: auto;
 }
 
 #trmDetailLink, #trmDetailClose {

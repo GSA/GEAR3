@@ -1,13 +1,19 @@
 #orgDetail {
   visibility: hidden;
   opacity: 0;
-  height: auto;
   position: fixed;
-  top: 10;
+  top: 12rem;
+  right: 3rem;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: 45vh;
+  overflow: auto;
   z-index: 100;
-  -moz-transition: all 0.3s linear;
-  -webkit-transition: all 0.3s linear;
-  transition: all 0.3s linear;
+  transition: opacity 0.3s linear, visibility 0.3s linear;
+}
+
+#orgDetail.grabbing {
+  cursor: grabbing;
+  user-select: none;
 }
 
 #orgExtLink, #orgDetailLink, #orgDetailClose {
