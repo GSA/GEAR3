@@ -16,6 +16,11 @@
         <li class="nav-item">
           <a class="nav-link" [class.active]="isPocTabActive" (click)="onTabClick('poc', $event)" href="#poc">Points of Contact</a>
         </li>
+        @if (showSubsystemsTab()) {
+          <li class="nav-item">
+            <a class="nav-link" [class.active]="isSubsystemsTabActive" (click)="onTabClick('subsystems', $event)" href="#subsystems">Subsystems</a>
+          </li>
+        }
       </ul>
       @if (isOverviewTabActive) {
         <div class="overview-container">
@@ -314,6 +319,18 @@
             </span>
           </label>
           <span [innerHTML]="pocFormatter(detailsData.TechPOC)"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+@if (isSubsystemsTabActive && showSubsystemsTab()) {
+  <div class="overview-container">
+    <div class="overall-data-container">
+      <div class="main-data-container">
+        <div class="sub-content full-width">
+          <span class="sub-header">Subsystems</span>
+          <app-table visibleColumnStorageKey="fisma-related-subsystems" defaultSortField="Name" [localTableData]="fismaSubsystemsData" [isLocal]="true" [tableCols]="relatedSystemsCols" [showToolbar]="true" [showPagination]="true" reportStyle="neutral" (rowClickEvent)="onSubsystemRowClick($event)"></app-table>
         </div>
       </div>
     </div>
