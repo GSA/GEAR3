@@ -200,6 +200,12 @@ export class WebsitesComponent implements OnInit {
             showColumn: false,
             titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'Sitemap URL')
           },
+          {
+            field: 'related_systems',
+            header: 'Related Systems',
+            isSortable: true,
+            titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'Related Systems')
+          },
       ];
     });
 
