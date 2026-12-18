@@ -26,7 +26,10 @@ const normalizeEmail = value => String(value || '').trim().toLowerCase();
 // LIFECYCLE_ADMIN_EMAILS (comma-separated) adds more per environment without a code change.
 const LIFECYCLE_ADMIN_EMAILS = Object.freeze([
   'ea@gsa.gov',
-  'jonah.hatfield@gsa.gov'
+  'jonah.hatfield@gsa.gov',
+  'allen.samuel@gsa.gov',
+  'krystle.escarfullet@gsa.gov',
+  'jason.womack@gsa.gov'
 ]);
 
 const getLifecycleAdmins = () => new Set(
