@@ -26,5 +26,6 @@ export class Website {
   public target_decommission_date: string;
   public sitemap_url: string;
   public related_systems: string;
+  public fisma_system_identifiers: string;
   public obj_websites_Id: number;
 }
