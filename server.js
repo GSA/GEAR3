@@ -31,6 +31,7 @@ const compression = require('compression'),
   const tpiJobHandler = require('./api/cron-jobs/tpi-job-handler.js');
 
   const CryptoJS = require("crypto-js")
+  const lifecycleAuth = require('./api/util/lifecycle-auth.js');
 
 // Proxy Settings for Google API to use
 // process.env.HTTP_PROXY="http://patchproxyr13.gsa.gov:3128";
@@ -268,6 +269,7 @@ app.post('/logout', (req, res) => {
   for (let cookie in cookies) {
     res.clearCookie(cookie);
   }
+  res.clearCookie(lifecycleAuth.LIFECYCLE_COOKIE);
   // log the logout to log.event
   const db = mysql.createConnection(dbCredentials);
   db.connect();
@@ -278,14 +280,44 @@ app.post('/logout', (req, res) => {
 /********************************************************************
 3. SAML IDENTITY PROVIDER (IdP) POST-BACK HANDLER (USES INLINE HTML)
 ********************************************************************/
+// Session cookies expire at the next local midnight, matching the GEAR Manager session.
+const getSessionCookieOptions = () => {
+  const date = new Date();
+  date.setTime(date.getTime() + (1 * 24 * 60 * 60 * 1000));
+  date.setHours(0, 0, 0, 0);
+  const cookieOptions = { httpOnly: true, maxAge: date.getTime() - Date.now() };
+  if (process.env.SAML_HOST !== 'localhost') {
+    cookieOptions.secure = true;
+  }
+  return cookieOptions;
+};
+
+const sendRedirectToApp = (res, message) => {
+  const appRoute = (process.env.SAML_HOST === 'localhost') ? 'http://localhost:3000' : '/#';
+  res.send(`
+<html>
+  <body>
+    <em>${message}</em>
+    <script>
+      const path = localStorage.redirectPath || '';
+      delete localStorage.redirectPath;
+      localStorage.samlEntryPoint = '${process.env.SAML_ENTRY_POINT}';
+      window.location.replace('${appRoute}' + path);
+    </script>
+  </body>
+</html>
+`);
+};
+
 app.post(samlConfig.path,
   passport.authenticate('saml'),
   (req, res) => {
     const samlProfile = req.user;
+    const samlEmail = lifecycleAuth.getSamlEmail(samlProfile);
     const db = mysql.createConnection(dbCredentials);
     db.connect();
     db.query('CALL gear_acl.get_user_perms(?);', [samlProfile.nameID],
-      (err, results, fields) => {
+      async (err, results, fields) => {
         if (err) {
           // log error returned by get_user_perms() to log.event
           db.query('insert into gear_log.event (Event, User, DTG) values (?, ?, now());', ['GEAR Manager - Login Error', samlProfile.nameID]);
@@ -299,6 +331,22 @@ app.post(samlConfig.path,
           let userLookupStatus = ``;
 
           if (results[0].length === 0) {
+            // Not a GEAR Manager user: system POCs (and lifecycle admins) still get a
+            // questionnaire-only session with no GEAR Manager permissions.
+            let canUseLifecycle = false;
+            try {
+              canUseLifecycle = await lifecycleAuth.canUseLifecycle(samlEmail);
+            } catch (lifecycleError) {
+              console.error('Failed to check lifecycle questionnaire access:', lifecycleError);
+            }
+            if (canUseLifecycle) {
+              lifecycleAuth.setLifecycleCookie(res, samlEmail, getSessionCookieOptions());
+              db.query('insert into gear_log.event (Event, User, DTG) values (?, ?, now());', ['Lifecycle Questionnaire - Successful Login', samlEmail]);
+              sendRedirectToApp(res, 'Redirecting to the lifecycle questionnaire...');
+              return;
+            }
+
+
             // log user not found to log.event
             db.query('insert into gear_log.event (Event, User, DTG) values (?, ?, now());', ['GEAR Manager - Unable to Verify User', samlProfile.nameID]);
             
@@ -418,6 +466,9 @@ app.post(samlConfig.path,
           res.cookie('GSAGEARAPIT', `${apiToken}`, cookieOptions); 
           res.cookie('GSAGEARManUN', `${results[0][0].AuditID}`, cookieOptions); 
           res.cookie('samlEntryPoint', `${process.env.SAML_ENTRY_POINT}`, cookieOptions);
+          if (samlEmail) {
+            lifecycleAuth.setLifecycleCookie(res, samlEmail, cookieOptions);
+          }
           
           // send the response
           res.send(html);

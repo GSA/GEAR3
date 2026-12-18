@@ -18,10 +18,12 @@ import { WebsitesDetailsComponent } from './websites/details/websites-details.co
 import { WebsitesModalComponent } from '../../components/modals/websites-modal/websites-modal.component';
 import { WebsitesManagerComponent } from './websites/manager/websites-manager.component';
 import { WebsiteServiceCategoryDetailsContentLiteComponent } from './websites/website-service-category-details-content/website-service-category-details-content.component';
+import { SystemLifecycleQuestionnaireComponent } from './lifecycle/system-lifecycle-questionnaire.component';
 
 const routes: Routes = [
   { path: 'systems', component: SystemsComponent, title: 'Systems' },
   { path: 'systems/:sysID', component: SystemsDetailsComponent, title: 'System' },
+  { path: 'systems_lifecycle/:sysID', component: SystemLifecycleQuestionnaireComponent, title: 'System Lifecycle Questionnaire' },
   { path: 'systems_manager/:sysID', component: SystemsManagerComponent, title: 'System Manager' },
   { path: 'systems_TIME', component: TimeComponent, title: 'Systems TIME Model' },
   { path: 'systems_TIME/:sysID', component: TimeDetailsComponent, title: 'System TIME Model' },
@@ -37,6 +39,7 @@ const routes: Routes = [
   declarations: [
     SystemsComponent,
     SystemsDetailsComponent,
+    SystemLifecycleQuestionnaireComponent,
     SystemsModalComponent,
     SystemsManagerComponent,
     TimeComponent,

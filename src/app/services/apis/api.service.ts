@@ -34,6 +34,10 @@ import { Record } from '@api/models/records.model';
 
 import { System } from '@api/models/systems.model';
 import { TIME } from '@api/models/systime.model';
+import {
+  SystemLifecycleQuestionnairePayload,
+  SystemLifecycleResponse
+} from '@api/models/system-lifecycle.model';
 import { Website } from '@api/models/websites.model';
 import { WebsiteScan } from '@api/models/website-scan.model';
 import { WebsiteServiceCategory } from '@api/models/website-service-category.model';
@@ -89,6 +93,9 @@ export class ApiService {
 
   // Systems TIME
   timeUrl: string = this.sharedService.internalURLFmt('/api/system_time');
+
+  // System lifecycle questionnaires
+  lifecycleUrl: string = this.sharedService.internalURLFmt('/api/system_lifecycle');
 
   // Websites
   techCatalogUrl: string = this.sharedService.internalURLFmt('/api/tech_catalog');
@@ -725,6 +732,27 @@ export class ApiService {
     return this.http
       .get<TIME[]>(this.sysUrl + '/get/' + String(id) + '/time')
       .pipe(catchError(this.handleError<TIME[]>('GET TIME by System', [])));
+  }
+
+  // Lifecycle questionnaire access is decided server-side from the httpOnly lifecycle session cookie.
+  public getSystemLifecycleQuestionnaire(
+    systemId: number,
+    fiscalYear: number
+  ): Observable<SystemLifecycleResponse> {
+    return this.http.get<SystemLifecycleResponse>(
+      `${this.lifecycleUrl}/system/${systemId}/year/${fiscalYear}`
+    );
+  }
+
+  public saveSystemLifecycleQuestionnaire(
+    systemId: number,
+    fiscalYear: number,
+    payload: SystemLifecycleQuestionnairePayload
+  ): Observable<SystemLifecycleResponse> {
+    return this.http.put<SystemLifecycleResponse>(
+      `${this.lifecycleUrl}/system/${systemId}/year/${fiscalYear}`,
+      payload
+    );
   }
 
   //// TIME

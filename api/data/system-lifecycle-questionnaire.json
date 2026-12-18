@@ -1,0 +1,2230 @@
+{
+  "templateVersion": "FY27.1",
+  "source": "TIME Assessment - (TEMPLATE) - Include Responses.xlsx",
+  "contactEmail": "ea_planning@gsa.gov",
+  "instructions": [
+    "There are five (5) sheets in this questionnaire. Please answer the questions to the best of your knowledge. Please provide any clarifications or corrections to prepopulated data in the comments section. Should the System Owner wish to answer a business POC question (or vice versa), please provide comments in the 'comments' column and clearly indicate who left the comment.",
+    "Please review the questions, and provide answers as fully as possible. If you are unsure or if our records need to be updated, please update the data, and explain the need for updates in the comments. If you have any questions or concerns, please contact ea_planning@gsa.gov."
+  ],
+  "general": {
+    "title": "General",
+    "description": "Contains instructions and general system information. Some data has been prepopulated based on the System Security Plan.",
+    "fields": [
+      {
+        "key": "general_application_name",
+        "label": "Application Name and known aliases",
+        "sourceField": "Name"
+      },
+      {
+        "key": "general_application_description",
+        "label": "Application Description",
+        "sourceField": "Description"
+      },
+      {
+        "key": "general_owning_organization",
+        "label": "Owning Organization (2-Letter Org Code)",
+        "sourceField": "BusOrg"
+      },
+      {
+        "key": "general_business_poc",
+        "label": "Business Point of Contact (POC)",
+        "sourceField": "BusPOC"
+      },
+      {
+        "key": "general_technical_poc",
+        "label": "Technical Point of Contact (POC)",
+        "sourceField": "TechPOC"
+      },
+      {
+        "key": "general_system_owner",
+        "label": "System Owner (according to System Security Plan)",
+        "sourceField": "SO"
+      },
+      {
+        "key": "general_system_id",
+        "label": "System Id (the system's UII in GEAR-- if unknown, leave blank)",
+        "sourceField": "ID"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "key": "business",
+      "title": "Business Fitness",
+      "description": "Contains questions that should be answered by the business POC(s).",
+      "questions": [
+        {
+          "key": "business_1",
+          "number": 1,
+          "category": "Effectiveness",
+          "prompt": "How effective is this system at meeting your business requirements and processes?",
+          "explanation": [
+            "Exceptional: Exceeds all business requirements; system functions are optimized, no functional gaps with the process it supports exist; no ancillary tools needed to complete tasks.",
+            "Effective: Meets business requirements, but system is not fully optimized to meet the process it supports, minor functional gaps exist, and/or ancillary spreadsheets/databases are needed to complete tasks.",
+            "Ineffective: Does not meet business requirements; major functional gaps exist; spreadsheets/databases fundamental to complete tasks."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Exceptional",
+              "score": 5
+            },
+            {
+              "label": "Highly Effective",
+              "score": 4
+            },
+            {
+              "label": "Effective",
+              "score": 3
+            },
+            {
+              "label": "Somewhat Effective",
+              "score": 2
+            },
+            {
+              "label": "Ineffective",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_2",
+          "number": 2,
+          "category": "Complexity",
+          "prompt": "How complex are the business processes that this system supports?",
+          "explanation": [
+            "Very Simple: Simple and easily understood, little to no training to learn the process, and/or does not require specialized resources to manage or complete the process.",
+            "Reasonable: Reasonable training and expertise necessary to become comfortable, some expected attention is required to manage changes, interactions, and reporting about this process.",
+            "Very Complex: Difficult to understand, very complex, requires significant training and highly specialized resources, significant overhead to manage changes, interactions, and reports."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Very Simple",
+              "score": 5
+            },
+            {
+              "label": "Simple",
+              "score": 4
+            },
+            {
+              "label": "Reasonable",
+              "score": 3
+            },
+            {
+              "label": "Complex",
+              "score": 2
+            },
+            {
+              "label": "Very Complex",
+              "score": 1
+            },
+            {
+              "label": "Don't Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_3",
+          "number": 3,
+          "category": "Training",
+          "prompt": "How comprehensive are the training resources and supporting documentation for users to learn how to use this system?",
+          "explanation": [
+            "Optimized: Training is available in online and classroom settings with easy access and flexible schedules. Contextual help within the system is provided and system documentation is also accessible and refreshed frequently.",
+            "Satisfactory: Training is provided on a fixed, periodic cycle that is predictable. Documentation is available and is updated annually.",
+            "Does Not Exist: No training options or documentation exist."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Optimized",
+              "score": 5
+            },
+            {
+              "label": "Above Average",
+              "score": 4
+            },
+            {
+              "label": "Satisfactory",
+              "score": 3
+            },
+            {
+              "label": "Insufficient",
+              "score": 2
+            },
+            {
+              "label": "Does Not Exist",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_4",
+          "number": 4,
+          "category": "Utilization",
+          "prompt": "How often is this system utilized?",
+          "explanation": [
+            "Constant: Constant use and/or extremely frequent system interactions, and/or information access.",
+            "Frequent: Weekly / monthly use and/or moderate volumes of process transactions and information access.",
+            "Not Used: System is not accessed with any consistency, no regular access to information residing in the system."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Constant",
+              "score": 5
+            },
+            {
+              "label": "Routine",
+              "score": 4
+            },
+            {
+              "label": "Frequent",
+              "score": 3
+            },
+            {
+              "label": "Sporadic",
+              "score": 2
+            },
+            {
+              "label": "Not Used",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_5",
+          "number": 5,
+          "category": "Usability",
+          "prompt": "When interacting with this system, how would you describe the usability and overall quality of your user experience?",
+          "explanation": [
+            "Streamlined: The experience is rich and optimized, interface is well-organized and intuitive; user input is validated and easily correctable (e.g. fields auto-populate, metadata definitions provided, etc.).",
+            "Usable: Generally usable and navigable with minor training; information is usually easy to find; and data and process exceptions are generally correctable.",
+            "Difficult: Interactions with the system are challenging, choices for navigation not readily apparent; substantial experience required to use effectively; heavy reliance on a few power users; data validation requires translating error codes."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Streamlined",
+              "score": 5
+            },
+            {
+              "label": "Very Usable",
+              "score": 4
+            },
+            {
+              "label": "Usable",
+              "score": 3
+            },
+            {
+              "label": "Somewhat Usable",
+              "score": 2
+            },
+            {
+              "label": "Difficult",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_6",
+          "number": 6,
+          "category": "Information",
+          "prompt": "How well does this system support your information/data management needs?",
+          "explanation": [
+            "Exceptional: Information is trustworthy with very high integrity, quality and timeliness. Decisions are confidently made based on information.",
+            "Sufficient: Information integrity, quality, and accessibility are sufficient; decisions can be made from information, but usually require additional supporting evidence.",
+            "Poor: Information integrity, quality, and timeliness are poor; no decisions can be based on information due to corruption and volatility."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Exceptional",
+              "score": 5
+            },
+            {
+              "label": "Excellent",
+              "score": 4
+            },
+            {
+              "label": "Sufficient",
+              "score": 3
+            },
+            {
+              "label": "Tolerable",
+              "score": 2
+            },
+            {
+              "label": "Poor",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_7",
+          "number": 7,
+          "category": "Resilience",
+          "prompt": "How does this system function during stressful conditions?",
+          "explanation": [
+            "Elastic: High volume and peak throughput are handled on demand without failure; processes, data, and interfaces are optimized for scale.",
+            "Resilient: Minor increases/spikes in volume and throughput cause an acceptable level of service degradation; major spikes require intervention.",
+            "Rigid: Unable to handle increases in volume without failure."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Elastic",
+              "score": 5
+            },
+            {
+              "label": "Very Resilient",
+              "score": 4
+            },
+            {
+              "label": "Resilient",
+              "score": 3
+            },
+            {
+              "label": "Somewhat Resilient",
+              "score": 2
+            },
+            {
+              "label": "Rigid",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_8",
+          "number": 8,
+          "category": "Criticality",
+          "prompt": "How critical is the availability of this system to the operations of the organization?",
+          "explanation": [
+            "Mission Critical: Requires high availability (e.g., 99.999% availability required / zero downtime) because system is revenue-generating or otherwise vital to the mission of the organization. If disrupted, the core mission, mandate or profits of the organization would be jeopardized.",
+            "Essential: Minor availability disruptions (e.g., 99.9% availability required/ maintenance windows) during non working hours are acceptable without consequences to mission, mandate or profits.",
+            "Discretionary: Nonessential or discretionary system with minimal operational contribution; sustained disruptions go unnoticed (during or after working hours)."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Mission Critical",
+              "score": 5
+            },
+            {
+              "label": "Critical",
+              "score": 4
+            },
+            {
+              "label": "Essential",
+              "score": 3
+            },
+            {
+              "label": "Important",
+              "score": 2
+            },
+            {
+              "label": "Discretionary",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_9",
+          "number": 9,
+          "category": "Throughput",
+          "prompt": "What volume of business activity is handled within this system?",
+          "explanation": [
+            "High Demand / Volume: Maximum processing volume from constant user demand and/or recurring traffic spikes (e.g. fiscal year end, Cyber Monday, student admissions).",
+            "Average Demand / Volume: General usage based on predictable and consistent demand; no noticeable degradation in performance during peak times.",
+            "Minimal Demand / Volume: Minimal throughput in processing volume and activity"
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "High Demand / Volume",
+              "score": 5
+            },
+            {
+              "label": "Average Demand / Volume",
+              "score": 3
+            },
+            {
+              "label": "Minimal Demand / Volume",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_10",
+          "number": 10,
+          "category": "Sensitivity",
+          "prompt": "What is the level of data sensitivity within this system?",
+          "explanation": [
+            "Public: Includes data / files that are not critical to business operations. May include data that can be released to the public, such as marketing or press announcements.",
+            "Sensitive: Includes private information where unauthorized disclosure, alteration or destruction could result in moderate level of risk to the organization (e.g. customer records, email addresses, etc.)",
+            "Restricted: Data that can be catastrophic to individuals and/or organizations if compromised or lost, to include: credit card numbers, business trade secrets, sovereign data elements."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Public",
+              "score": 5
+            },
+            {
+              "label": "Sensitive",
+              "score": 3
+            },
+            {
+              "label": "Restricted",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_11",
+          "number": 11,
+          "category": "Change Rate",
+          "prompt": "For the business processes that this system supports, how frequently do those business processes change?",
+          "explanation": [
+            "Unpredictably Change: Business processes change frequently in response to dynamic and unknown business conditions; processes are exploratory and innovative.",
+            "Regularly Change: Business processes are defined with regular/periodic change in response to competitive pressures for differentiation or uniqueness.",
+            "Rarely Change: Business processes are stable and formally structured with a high degree of standardization and control. Changes are rare and infrequent."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Unpredictably Change",
+              "score": 3
+            },
+            {
+              "label": "Regularly Change",
+              "score": 2
+            },
+            {
+              "label": "Rarely Change",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_12",
+          "number": 12,
+          "category": "Competitiveness",
+          "prompt": "How does this system contribute to the organization's overall business strategy and priorities?",
+          "explanation": [
+            "Creates Competitive Advantage: The system enables innovative ideas, new ventures, and emerging trends.",
+            "Sustains Competitive Advantage: The system improves on existing ideas, enables unique capabilities, and sustains differentiation with competitors.",
+            "Enables Efficient Operations: The system supports back office capabilities enabling efficient business and mission operations."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Creates Competitive Advantage",
+              "score": 3
+            },
+            {
+              "label": "Sustains Competitive Advantage",
+              "score": 2
+            },
+            {
+              "label": "Enables Efficient Operations",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_13",
+          "number": 13,
+          "category": "Engagement",
+          "prompt": "How are the business sponsors, stakeholders and users engaged in managing this system?",
+          "explanation": [
+            "Doing the Work: Business power users develop the system directly with IT to stay close to the ideas and implementation.",
+            "Part of the Team: IT and business sponsors, stakeholders and users are part of the project team and collaboratively manage the system.",
+            "Formal Process: Formal process for engaging IT and business sponsors, stakeholders and users throughout the life cycle of the system."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Doing the Work",
+              "score": 3
+            },
+            {
+              "label": "Part of the Team",
+              "score": 2
+            },
+            {
+              "label": "Formal Process",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_14",
+          "number": 14,
+          "category": "Risk",
+          "prompt": "For the management and delivery of this system, how would you characterize tolerance for risk? (e.g. cutting edge technologies vs. careful adoption of proven products",
+          "explanation": [
+            "Taker: Risk is acceptable and even sought after to yield significant, sometimes unquantifiable gains",
+            "Tolerant: Risks are balanced by cost versus potential gain on a case by case basis",
+            "Averse: All risks are identified and mitigated quickly to ensure system predictability and stability"
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Taker",
+              "score": 3
+            },
+            {
+              "label": "Tolerant",
+              "score": 2
+            },
+            {
+              "label": "Averse",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_15",
+          "number": 15,
+          "category": "Funding",
+          "prompt": "What type of model is used to fund changes to this system?",
+          "explanation": [
+            "Weekly/Ad Hoc: Changes to the system are funded through discretionary budget, credit cards, or other investment pools as money is needed.",
+            "Quarterly/Monthly: Changes to the system are funded through quarterly/monthly departmental or business unit budgets that own the system.",
+            "Yearly: Changes to the system are funded through yearly corporate/enterprise investment processes."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Weekly / Ad Hoc",
+              "score": 3
+            },
+            {
+              "label": "Quarterly / Monthly",
+              "score": 2
+            },
+            {
+              "label": "Yearly",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_16",
+          "number": 16,
+          "category": "Duplication",
+          "prompt": "To the best of your knowledge, is there another system(s) currently in use within your organization that performs the same primary function as this system?",
+          "explanation": [
+            "If Yes, specify duplicate system name(s)"
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Yes",
+              "score": 2
+            },
+            {
+              "label": "No",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_17",
+          "number": 17,
+          "category": "Regulation",
+          "prompt": "Is this system subject to any regulatory compliance and/or policies? (external or internal)",
+          "explanation": [
+            "If ‘Subject to External Compliance’ is selected, a text box is provided for clarification on the exact external compliance requirements."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Not subject to regulatory requirements / external compliance",
+              "score": 5
+            },
+            {
+              "label": "Self imposed internal policies",
+              "score": 3
+            },
+            {
+              "label": "Subject to regulatory requirements / external compliance",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "business_18",
+          "number": 18,
+          "category": "Strengths",
+          "prompt": "Are there any notable capabilities or features that currently work well and enable you to be efficient and effective that you would like to provide comments about?",
+          "explanation": [
+            "Please consider all aspects of the system including business process design, user interface intuitiveness, information management, support responsiveness, etc."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Yes",
+              "score": 2
+            },
+            {
+              "label": "No",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "business_19",
+          "number": 19,
+          "category": "Opportunities",
+          "prompt": "Are there any additional functionality or process capabilities that would improve your satisfaction with this system?",
+          "explanation": [
+            "Please consider how functionality and processes could be added, enhanced, or eliminated to support greater efficiency and effectiveness."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Yes",
+              "score": 2
+            },
+            {
+              "label": "No",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "business_20",
+          "number": 20,
+          "category": "Lifecycle",
+          "prompt": "If there is a planned or estimated retirement date for this system, please provide a 4-digit fiscal year (e.g. \"2025\"). If there is no planned retirement date, please leave blank.",
+          "explanation": [
+            "A system is considered retired if its capability and functionality are no longer required by the business and the system's IT components are decommissioned."
+          ],
+          "inputType": "year",
+          "required": false,
+          "choices": []
+        }
+      ]
+    },
+    {
+      "key": "technical",
+      "title": "Technical Condition",
+      "description": "Contains questions that should be answered by the System Owner (according to the System Security Plan) or the technical POC(s).",
+      "questions": [
+        {
+          "key": "technical_1",
+          "number": 1,
+          "category": "Standards",
+          "prompt": "How well does this system align with your organization's accepted architecture standards, development principles, and technology component specifications?",
+          "explanation": [
+            "Exemplary: A model that demonstrates the architectural direction; implementation of all design principles; uses all standardized platforms, infrastructure, and vendors.",
+            "Aligned: Compatible with most current practices, principles and standards (or work is under way that will render it so); waivers for non compliance are documented.",
+            "Not Compliant: Incompatible with current practices, principles and standards without justification."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Exemplary",
+              "score": 5
+            },
+            {
+              "label": "Well Aligned",
+              "score": 4
+            },
+            {
+              "label": "Aligned",
+              "score": 3
+            },
+            {
+              "label": "Somewhat Aligned",
+              "score": 2
+            },
+            {
+              "label": "Not Compliant",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_2",
+          "number": 2,
+          "category": "Software",
+          "prompt": "How current are the software, application platforms, operating systems, and other supporting software for this system?",
+          "explanation": [
+            "Leading: Continuously kept up to date with all vendor releases including application software, platform, and systems.",
+            "Recent: Recent within one major version of vendor releases or current within the past three years; plans are in place to sustain software currency.",
+            "End of Life: Software is two or more major versions out of date, is no longer supported by the vendor; or is a decade or more out of date."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Leading",
+              "score": 5
+            },
+            {
+              "label": "Current",
+              "score": 4
+            },
+            {
+              "label": "Recent",
+              "score": 3
+            },
+            {
+              "label": "Dated",
+              "score": 2
+            },
+            {
+              "label": "End of Life",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_3",
+          "number": 3,
+          "category": "Hardware",
+          "prompt": "How current and maintainable is the hardware for this system?",
+          "explanation": [
+            "Leading: Hardware is continually refreshed based on warranty and calculated risk; hardware and related systems are effectively utilized and maintained.",
+            "Recent: Hardware is usually refreshed every five to seven years with most hardware under warranty; hardware and related system capacity are generally well utilized.",
+            "End of Life: Technologies are seven or more years out of date, out of warranty, and unsupported; hardware and related system capacity are poorly utilized."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Leading",
+              "score": 5
+            },
+            {
+              "label": "Current",
+              "score": 4
+            },
+            {
+              "label": "Recent",
+              "score": 3
+            },
+            {
+              "label": "Dated",
+              "score": 2
+            },
+            {
+              "label": "End of Life",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_4",
+          "number": 4,
+          "category": "Extensibility",
+          "prompt": "How easily does this system adapt to changes and extend to meet new requirements?",
+          "explanation": [
+            "Flexible: Graphical, drag n drop technical adaptation and functional extensibility. Marginal effort needed to achieve additional capability and to sustain system relevancy.",
+            "Configurable: Configurations enable responsiveness to most functional enhancements; components are reasonably adaptive with some technical debt.",
+            "Inflexible: Difficult and costly to extend functionality to any degree without significant investment due to extensive technical debt."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Flexible",
+              "score": 5
+            },
+            {
+              "label": "Adaptable",
+              "score": 4
+            },
+            {
+              "label": "Configurable",
+              "score": 3
+            },
+            {
+              "label": "Complex",
+              "score": 2
+            },
+            {
+              "label": "Inflexible",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_5",
+          "number": 5,
+          "category": "Recovery",
+          "prompt": "What capabilities are in place to recover this system in the event of a disruption or disaster?",
+          "explanation": [
+            "Full: Business continuity is fully implemented including physically separate, redundant environments, replication, and clustering/grid failover as necessary. ( BCP / COOP currently exists for this system)",
+            "Acceptable: Impacts of data loss are generally understood; some redundancy exists for critical processes and data, but most loss is acceptable or recoverable given time.",
+            "None: Impacts of loss are not understood; no redundancy or recoverability; in the event of a disaster, all assets are lost."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Full",
+              "score": 5
+            },
+            {
+              "label": "Most",
+              "score": 4
+            },
+            {
+              "label": "Acceptable",
+              "score": 3
+            },
+            {
+              "label": "Insufficient",
+              "score": 2
+            },
+            {
+              "label": "None",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_6",
+          "number": 6,
+          "category": "Performance",
+          "prompt": "To what extent does this system meet its performance service level requirements?",
+          "explanation": [
+            "Exceeds: Consistently performs in excess of all service levels including availability, responsiveness, throughput, and accuracy.",
+            "Meets: Consistently achieves service levels; may trail a few service levels periodically, but performance gaps are quickly addressed.",
+            "Fails: Consistently fails to achieve service levels; may trail or meet service levels periodically, but performance quickly degrades."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Exceeds",
+              "score": 5
+            },
+            {
+              "label": "Surpasses",
+              "score": 4
+            },
+            {
+              "label": "Meets",
+              "score": 3
+            },
+            {
+              "label": "Trails",
+              "score": 2
+            },
+            {
+              "label": "Fails",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_7",
+          "number": 7,
+          "category": "Integration",
+          "prompt": "How easily does this system integrate data and processes?",
+          "explanation": [
+            "Adaptive: Business processes and data are choreographed through an enterprise service bus or integration hub without need for any manual intervention, allowing for real time maintainability of integrations.",
+            "Systematic: Integration processes and data are reusable and enabled via integration tools; interfaces adhere to standards.",
+            "Hardcoded: Manual data entry and re keying of data (e.g. sneaker net / human intervention ) is required for integration; processes are not reusable or able to automated."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Adaptive",
+              "score": 5
+            },
+            {
+              "label": "Automated",
+              "score": 4
+            },
+            {
+              "label": "Systematic",
+              "score": 3
+            },
+            {
+              "label": "Point to Point",
+              "score": 2
+            },
+            {
+              "label": "Hardcoded",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_8",
+          "number": 8,
+          "category": "Security",
+          "prompt": "How robust are the security controls for this system?",
+          "explanation": [
+            "Hardened: Protected by an enterprise identity management system; enforces all credentials; properly implements access control; actively logs and monitors all activity.",
+            "Acceptable: Contains an internal identity database; requires strong passwords; maintains good access control; passes all security tests; no vulnerabilities.",
+            "Exposed: Does not enforce any enterprise security controls; data is easily accessible; fails most security tests or is consistently found in violation; no activity logging or monitoring."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Hardened",
+              "score": 5
+            },
+            {
+              "label": "Strong",
+              "score": 4
+            },
+            {
+              "label": "Acceptable",
+              "score": 3
+            },
+            {
+              "label": "Vulnerable",
+              "score": 2
+            },
+            {
+              "label": "Exposed",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_9",
+          "number": 9,
+          "category": "Scalability",
+          "prompt": "How easily does this system scale to deliver additional capacity?",
+          "explanation": [
+            "Elastic: On demand / automated technical horizontal scalability and capacity. Marginal effort needed to achieve growth and sustain system relevancy.",
+            "Scalable: Responsive to most demand growth. Technologies are reasonably scalable with the exception of known core bottlenecks. Scaling is typically done vertically.",
+            "Rigid: Difficult and costly to scale to any degree; increases in scale and capacity are unachievable."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Elastic",
+              "score": 5
+            },
+            {
+              "label": "Very Scalable",
+              "score": 4
+            },
+            {
+              "label": "Scalable",
+              "score": 3
+            },
+            {
+              "label": "Somewhat Scalable",
+              "score": 2
+            },
+            {
+              "label": "Rigid",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_10",
+          "number": 10,
+          "category": "Coupling",
+          "prompt": "What level of interconnected-ness exists for this system?",
+          "explanation": [
+            "Loosely Coupled: System is integrated with other systems in a manner that is easy to change due to strict interfaces, asynchronous messages, standard protocols and integration mediation.",
+            "Moderately Coupled: System is integrated with other systems in a manner that is not easy to change due to point to point interfaces, synchronous connections or inflexible integration mediation.",
+            "Tightly Coupled: System is integrated with other system in a manner that is very difficult to change due to proprietary connections, native library integration, or other custom interface."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Loosely Coupled",
+              "score": 5
+            },
+            {
+              "label": "Moderately Coupled",
+              "score": 3
+            },
+            {
+              "label": "Tightly Coupled",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_11",
+          "number": 11,
+          "category": "Statefulness",
+          "prompt": "To what extent does this system maintain its state?",
+          "explanation": [
+            "Stateless: The session state is not maintained (e.g., client session data) on the server. If there is a server instance fail, a request can be routed (all without the client knowing)",
+            "Stateful: The session state is maintained, requiring use of server memory. This is usually done by setting values in a storage field."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Stateless",
+              "score": 5
+            },
+            {
+              "label": "Stateful",
+              "score": 3
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_12",
+          "number": 12,
+          "category": "Release",
+          "prompt": "How frequently are the releases for updates / improvements to this system?",
+          "explanation": [
+            "Daily: Continuous delivery and integration to deploy software on a daily basis",
+            "Weekly / Monthly: Agile processes used to validate change via repeatable milestones to continually improve functionality.",
+            "Quarterly / Yearly: Highly structured, sequential processes used to strictly control change via defined tollgates for highly predictable functionality."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Daily",
+              "score": 3
+            },
+            {
+              "label": "Weekly / Monthly",
+              "score": 2
+            },
+            {
+              "label": "Quarterly / Yearly",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_13",
+          "number": 13,
+          "category": "Technology",
+          "prompt": "What types of technologies support this system?",
+          "explanation": [
+            "Leading Edge: Emerging technologies with specific/niche capabilities.",
+            "Modern: Industry accepted, mainstream technologies with a growing install base.",
+            "Mature: Highly proven technologies with decades of industry implementation experience."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Leading Edge",
+              "score": 3
+            },
+            {
+              "label": "Modern",
+              "score": 2
+            },
+            {
+              "label": "Mature",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_14",
+          "number": 14,
+          "category": "Attrition",
+          "prompt": "Does this system require skills or expertise that may be lost or degraded due to staff retirement and/or attrition?",
+          "explanation": [
+            "If Yes, describe attrition risk(s)."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Yes",
+              "score": 2
+            },
+            {
+              "label": "No",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_15",
+          "number": 15,
+          "category": "Specialization",
+          "prompt": "Does this system require highly specialized skills or unique expertise to maintain?",
+          "explanation": [
+            "If Yes, describe specialized skills risk(s)."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Yes",
+              "score": 2
+            },
+            {
+              "label": "No",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "technical_16",
+          "number": 16,
+          "category": "Strengths",
+          "prompt": "Are there any notable technologies, designs or features that currently work well and enable this system to be efficient and effective today that you would like to provide comments about?",
+          "explanation": [
+            "Please consider all aspects of the system technology including architecture, design, implementation and operation."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Yes",
+              "score": 2
+            },
+            {
+              "label": "No",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "technical_17",
+          "number": 17,
+          "category": "Opportunities",
+          "prompt": "Are there any architectural or technological changes that would improve this system's longevity and viability that you would like to provide comments about?",
+          "explanation": [
+            "Please consider new architectural and technology approaches, service level improvements, perfective maintenance, etc."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Yes",
+              "score": 2
+            },
+            {
+              "label": "No",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "key": "technical_18",
+          "number": 18,
+          "category": "Tech Refresh",
+          "prompt": "When did the system or sub-system have a major technology refreshment of the operating system, hardware, application software? Please provide a 4-digit year (e.g. \"2025\").",
+          "explanation": [
+            "Technology refreshment: the intentional, incremental insertion of newer technology into existing systems to improve reliability, and maintainability, or reduce cost typically in conjunction with normal maintenance."
+          ],
+          "inputType": "year",
+          "required": false,
+          "choices": []
+        }
+      ]
+    },
+    {
+      "key": "architecture",
+      "title": "Architecture Profile",
+      "description": "Contains questions that will be reviewed with business POC(s) and System Owner.",
+      "questions": [
+        {
+          "key": "architecture_1",
+          "number": 1,
+          "category": "Life Cycle",
+          "prompt": "What is the current life cycle status of this system?",
+          "explanation": [
+            "Pre-Production: Not yet deployed to any production environments (no end users) still in requirements gathering and code development phases.",
+            "Production / Development: Deployed to production environment but enhancements and updates are being actively developed.",
+            "Production / Sustainment: Has been in production environment and now considered to be in 'operations & maintenance', no enhancements being made.",
+            "Production / Retirement: Sunset / migration plans have been identified but not yet completed. No development or enhancement labor should be allocated to the system.",
+            "Decommissioned: System is no longer used and should be removed from supporting hardware platforms with no labor hours of any kind dedicated to it."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "Pre Production"
+            },
+            {
+              "label": "Production / Development"
+            },
+            {
+              "label": "Production / Sustainment"
+            },
+            {
+              "label": "Production / Retirement"
+            },
+            {
+              "label": "Decommissioned"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_2",
+          "number": 2,
+          "category": "Age",
+          "prompt": "How many years since this system was initially deployed? (i.e. years since original implementation and/or last substantial rewrite or major version upgrade of vendor package)",
+          "explanation": [],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "0 to 3 Years Ago"
+            },
+            {
+              "label": "4 to 7 Years Ago"
+            },
+            {
+              "label": "8 to 11 Years Ago"
+            },
+            {
+              "label": "12 to 19 Years Ago"
+            },
+            {
+              "label": "20+ Years Ago"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_3",
+          "number": 3,
+          "category": "Enterprise Usage",
+          "prompt": "Is this system accessible and used by a single department or enterprise wide? Are they accessible to a regional or global audience?",
+          "explanation": [
+            "Note: these response choices should be aligned to the organizational structure and terminology as appropriate."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "Enterprise / Global"
+            },
+            {
+              "label": "Enterprise / Regional"
+            },
+            {
+              "label": "Department / Global"
+            },
+            {
+              "label": "Department / Regional"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_4",
+          "number": 4,
+          "category": "External Usage",
+          "prompt": "Is this system accessible and used internally only? Or is this system accessible and used externally by customers and/or business partners?",
+          "explanation": [
+            "Note: these response choices should be aligned to the organizational structure and terminology as appropriate."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "External Only"
+            },
+            {
+              "label": "Internal Only"
+            },
+            {
+              "label": "Both External & Internal"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_5",
+          "number": 5,
+          "category": "Usage",
+          "prompt": "How many users (both internal and external) access and use this system?",
+          "explanation": [],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "< 50"
+            },
+            {
+              "label": "51 - 100"
+            },
+            {
+              "label": "101 - 500"
+            },
+            {
+              "label": "501 - 1,000"
+            },
+            {
+              "label": "1,000 - 5,000"
+            },
+            {
+              "label": "5,001 - 20,000"
+            },
+            {
+              "label": "> 20,000"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_6",
+          "number": 6,
+          "category": "Hosting",
+          "prompt": "Who hosts this system including facilities, power, network and infrastructure?",
+          "explanation": [
+            "On-Premises: System is hosted at a GSA data center, requiring underlying operational and infrastructure details for the implementation, management and sustainment of the system.",
+            "Software Vendor/SaaS: SaaS hosting of a system is where users access the system functionality as a service without requiring the underlying operational or infrastructure elements that are provided by a hosting provider.",
+            "Cloud/IaaS: IaaS is a standardized, highly automated offering in which compute resources, complemented by storage and networking capabilities, are owned and hosted by a service provider and offered to the customer on demand.",
+            "External Hosting Provider: An external provider hosts provides either dedicated, shared or virtual hosting of the system on the provider's managed infrastructure."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "On Premises"
+            },
+            {
+              "label": "Software Vendor / SaaS (Specify Vendor)"
+            },
+            {
+              "label": "Cloud / IaaS (Specify Vendor)"
+            },
+            {
+              "label": "External Hosting Provider (Specify Provider)"
+            },
+            {
+              "label": "Other Vendor (Specify)"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_7",
+          "number": 7,
+          "category": "Operations",
+          "prompt": "Who runs the infrastructure and operations including change/configuration management for this system? Please provide the name of the operator in the Additional Comments column.",
+          "explanation": [
+            "Internal IT: Organization’s IT resources that are employed and controlled by the organization (direct labor or contract labor).",
+            "Software Vendor/SaaS: The software is delivered as a Software as a Service or the software vendor is responsible for the infrastructure, operations and CM for the system.",
+            "Contracted/Managed Services: The responsibility is subcontracted to a service provider using a master service agreement."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "Internal IT"
+            },
+            {
+              "label": "Software Vendor / SaaS (Specify Vendor)"
+            },
+            {
+              "label": "Contracted / Managed Services (Specify Vendor)"
+            },
+            {
+              "label": "Other Vendor (Specify)"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_8",
+          "number": 8,
+          "category": "Development",
+          "prompt": "Who develops enhancements and new features for this system?",
+          "explanation": [
+            "Internal IT: Organization’s IT resources that are employed and controlled by the organization (direct labor or contract labor).",
+            "Software Vendor/SaaS: The software is delivered as a Software as a Service or the software vendor is responsible for the infrastructure, operations and CM for the system.",
+            "Contracted/Managed Services: The responsibility is subcontracted to a service provider using a master service agreement."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "Internal IT"
+            },
+            {
+              "label": "Software Vendor / SaaS (Specify Vendor)"
+            },
+            {
+              "label": "Contracted / Managed Services (Specify Vendor)"
+            },
+            {
+              "label": "Other Vendor (Specify)"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_9",
+          "number": 9,
+          "category": "SDLC",
+          "prompt": "Please select the primary Software Development Lifecycle (SDLC) methodology used to manage and implement changes to this system:",
+          "explanation": [
+            "Traditional Waterfall: Utilizes a set of clear and stable requirements, to project cost, resources, and duration using a sequential work breakdown structure (WBS).",
+            "Incremental Waterfall: Also address a set of clear and stable requirements, but work is broken into a set of fixed time, fixed resource and fixed cost waterfalls that are repeated with discipline concurrently or purely sequentially, with no discipline overlap.",
+            "Iterative: Build on incremental waterfall by adding an explicit opportunity for feedback after each increment or iteration. This allows for the early detection and resolution of problems in the requirements.",
+            "Hybrid Agile: Hybrid method which combines agile and iterative practices.",
+            "Agile / Scrum: Fixed time, fixed resource method that plans delivery based on function decomposition rather than time sequence (WBS). Agile projects do not require a clear set of requirements at the beginning, as the feedback from the customer is used to determine the best solution during the project."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "Traditional Waterfall"
+            },
+            {
+              "label": "Incremental Waterfall"
+            },
+            {
+              "label": "Iterative"
+            },
+            {
+              "label": "Hybrid Agile"
+            },
+            {
+              "label": "Agile / Scrum"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_10",
+          "number": 10,
+          "category": "Mobility",
+          "prompt": "Please select the type of mobile platforms supported by each of this system.",
+          "explanation": [
+            "Native Platform: System can be accessed via an executable file stored on the device and uses the native programming language of the device (e.g. iPhone vs Android).",
+            "Web Platform: System can be accessed using the standard web browser installed on a mobile device, regardless of mobile platform and only provides functionality via web browser.",
+            "Hybrid Platform: System is accessed using a web technology that is installed like a native application. The native portion of the system uses the OS APIs allowing for utilization of the mobile device’s features.",
+            "None: No mobile system access available."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "Native"
+            },
+            {
+              "label": "Web"
+            },
+            {
+              "label": "Hybrid"
+            },
+            {
+              "label": "None"
+            },
+            {
+              "label": "Other (Specify)"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_11",
+          "number": 11,
+          "category": "Programming Language\r\n\nAligned to Gartner’s 2018 market clock",
+          "prompt": "What programming language(s) are used in this system? Please use the \"Additional Comments\" field to provide additional programming languages.",
+          "explanation": [],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "ABAP"
+            },
+            {
+              "label": "C"
+            },
+            {
+              "label": "C#"
+            },
+            {
+              "label": "C++"
+            },
+            {
+              "label": "ColdFusion"
+            },
+            {
+              "label": "Java"
+            },
+            {
+              "label": "Javascript (aka ECMA Script)"
+            },
+            {
+              "label": "Perl"
+            },
+            {
+              "label": "PHP"
+            },
+            {
+              "label": "PL/SQL"
+            },
+            {
+              "label": "Python"
+            },
+            {
+              "label": "Visual Basic"
+            },
+            {
+              "label": "Other (please specify)"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_12",
+          "number": 12,
+          "category": "Database\n\nAligned to Gartner’s 2018 market clock",
+          "prompt": "What database platform(s) or database environments are used for this system? Please use the \"Additional Comments\" field to provide additional database information.",
+          "explanation": [],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "Amazon Web Services (AWS)"
+            },
+            {
+              "label": "dBase"
+            },
+            {
+              "label": "FileMaker"
+            },
+            {
+              "label": "IBM DB2"
+            },
+            {
+              "label": "IBM Informix"
+            },
+            {
+              "label": "Microsoft Access"
+            },
+            {
+              "label": "Microsoft SQL Server"
+            },
+            {
+              "label": "Mongo DB"
+            },
+            {
+              "label": "MySQL"
+            },
+            {
+              "label": "PostgreSQL"
+            },
+            {
+              "label": "SAP"
+            },
+            {
+              "label": "Other (please specify)"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_13",
+          "number": 13,
+          "category": "Operating System\n\nAligned to Gartner’s 2018 market clock",
+          "prompt": "What server operating system(s) are used in this system? Please use the \"Additional Comments\" field to provide additional server operating systems.",
+          "explanation": [],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "HP UX"
+            },
+            {
+              "label": "IBM AIX"
+            },
+            {
+              "label": "IBM i (OS/400)"
+            },
+            {
+              "label": "IBM z/OS"
+            },
+            {
+              "label": "Microsoft Windows Server"
+            },
+            {
+              "label": "Red Hat Linux"
+            },
+            {
+              "label": "SUSE Linux"
+            },
+            {
+              "label": "Oracle Linux"
+            },
+            {
+              "label": "Oracle Solaris"
+            },
+            {
+              "label": "Other (please specify)"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_14",
+          "number": 14,
+          "category": "Middleware",
+          "prompt": "What application and/or integration servers are used in this system? Please use the \"Additional Comments\" field to provide additional application or integration server information.",
+          "explanation": [],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "Apache HTTP"
+            },
+            {
+              "label": "ElasticSearch"
+            },
+            {
+              "label": "IBM WebSphere"
+            },
+            {
+              "label": "Informatica PowerCenter"
+            },
+            {
+              "label": "JBoss Application Server"
+            },
+            {
+              "label": "Microsoft IIS"
+            },
+            {
+              "label": "Microsoft SharePoint"
+            },
+            {
+              "label": "NGINX"
+            },
+            {
+              "label": "Node.js"
+            },
+            {
+              "label": "Oracle Fusion"
+            },
+            {
+              "label": "Oracle WebLogic Server"
+            },
+            {
+              "label": "Software AG webMethods"
+            },
+            {
+              "label": "Other (please specify)"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_15",
+          "number": 15,
+          "category": "Virtualization",
+          "prompt": "Are any of the operating system (OS) images virtualized for this system?",
+          "explanation": [
+            "Fully Virtualized: The workloads stack is fully virtualized.",
+            "Can be Virtualized: The workload has not been virtualized, but can be virtualized without re architecting the workload.",
+            "Cannot be virtualized: A virtualized machine ( VM ) image cannot be created without the system being re-architected. Some types of operating systems IBM AIX, HP UX & as/400."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Yes, fully virtualized",
+              "score": 5
+            },
+            {
+              "label": "No, but can be virtualized",
+              "score": 3
+            },
+            {
+              "label": "Cannot be virtualized",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "architecture_16",
+          "number": 16,
+          "category": "Configuration",
+          "prompt": "Does this system require a specialized configuration of the operating system or middleware components?",
+          "explanation": [
+            "Standard Configuration: System is designed to be deployed with out of the box operating system and/or middleware configurations.",
+            "Specialized Installation: System requires unique or specialized configurations for the operating system(s) and/or middleware component(s) in order to be deployed or used."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Standard Configuration",
+              "score": 5
+            },
+            {
+              "label": "Specialized Configuration",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "architecture_17",
+          "number": 17,
+          "category": "Interfaces",
+          "prompt": "What is the level of interface integration with other systems?",
+          "explanation": [
+            "No Integration: System does not interface with any additional systems or external programs",
+            "Low Integration: System integrates with 1 or 2 systems or databases",
+            "Moderate Integration: System integrates with 3 to 5 other systems or databases",
+            "High Integration: System integrates with 5 to 10 systems or databases",
+            "Extensive Integration: System integrates with more than 10 systems or databases"
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "No Integration",
+              "score": 5
+            },
+            {
+              "label": "Low Integration",
+              "score": 4
+            },
+            {
+              "label": "Moderate Integration",
+              "score": 3
+            },
+            {
+              "label": "High Integration",
+              "score": 2
+            },
+            {
+              "label": "Extensive Integration",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "architecture_18",
+          "number": 18,
+          "category": "Bandwidth",
+          "prompt": "Do this system have specific bandwidth requirements such as video, voice or large ingress/egress transfers?",
+          "explanation": [
+            "Minimal Bandwidth: < 5 GB per month; minimal usage with small packet sizes",
+            "Low Bandwidth: 5 GB 50 TB per month; low transactional site with small images and text",
+            "Moderate Bandwidth: 50 TB 150 TB per month; moderate sized transactional site (images, audio and text)",
+            "High Bandwidth: 150 TB 500 TB per month; high volume transactional site and/or large video, audio and image files",
+            "Very High Bandwidth: > 500 TB per month; exchanging extremely large data sets (not common)"
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Minimal Bandwidth",
+              "score": 5
+            },
+            {
+              "label": "Low Bandwidth",
+              "score": 4
+            },
+            {
+              "label": "Moderate Bandwidth",
+              "score": 3
+            },
+            {
+              "label": "High Bandwidth",
+              "score": 2
+            },
+            {
+              "label": "Very High Bandwidth",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "architecture_19",
+          "number": 19,
+          "category": "COTS",
+          "prompt": "Is this system a commercial off the shelf (COTS) package or a custom application? (If COTS, please specify primary software vendor and product information in the Additional Comments column)",
+          "explanation": [
+            "Custom Application: In house developed software that stands alone, but may integrate into / with other software.",
+            "Heavily Modified COTS: Full source code customization where the software was modified to fit existing business processes. Modifications include custom integrations and extensions through system changes, bolt ons, and configurations.",
+            "Partially Modified COTS: Software has been moderately modified which may include bolt ons , modifications to tables, forms and reports, use of code exits, extensions, and vendor permitted customization of vendor provisioned source code.",
+            "Unmodified COTS: 'Turn key' software is used as is, where vendor supplied predefined configuration options and reporting extensions are used. No source code customization or bolt ons have been used for implementation."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Unmodified COTS",
+              "score": 5
+            },
+            {
+              "label": "Partially Modified COTS",
+              "score": 3
+            },
+            {
+              "label": "Heavily Modified COTS",
+              "score": 2
+            },
+            {
+              "label": "Custom Application",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "architecture_20",
+          "number": 20,
+          "category": "Licensing Constraints",
+          "prompt": "Does this system have software license restrictions for running in a multitenant cloud environments? If yes, please describe constraints in the \"Additional Comments\" field.",
+          "explanation": [
+            "If yes, please describe constraints."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "No",
+              "score": 5
+            },
+            {
+              "label": "Yes",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "architecture_21",
+          "number": 21,
+          "category": "Architecture Style",
+          "prompt": "What is the primary type of architecture/design for this system?",
+          "explanation": [
+            "Microservices / API: A distributed system composed of small, independently deployable processes that communicate with each other using language agnostic APIs and protocols.",
+            "N-Tier /Service Oriented: A multi tier architecture where each discrete system capability is a sharable IT asset (i.e. a service) and can be called upon by any system.",
+            "Three-Tier / Modular: A three tier computing architecture where the system is distributed across a presentation tier, business rule tier, and data tier.",
+            "Two-Tier / Desktop Client: Architecture where the user system interface is located in the user's desktop environment and the database management services run on more powerful machine (e.g. server) that services many clients.",
+            "One-Tier / Monolithic: A self contained single program, with limited or no modularity where the user interface and data reside on a single platform."
+          ],
+          "inputType": "select",
+          "required": true,
+          "choices": [
+            {
+              "label": "Microservices / API",
+              "score": 5
+            },
+            {
+              "label": "N Tier / Service Oriented",
+              "score": 4
+            },
+            {
+              "label": "Three Tier / Modular",
+              "score": 3
+            },
+            {
+              "label": "Two Tier / Desktop Client",
+              "score": 2
+            },
+            {
+              "label": "One Tier / Monolithic",
+              "score": 1
+            },
+            {
+              "label": "Don’t Know / NA",
+              "score": -1
+            }
+          ]
+        },
+        {
+          "key": "architecture_22",
+          "number": 22,
+          "category": "Target COTS",
+          "prompt": "What will the software operating model of this system be in the future? If no plans, please choose N/A.",
+          "explanation": [
+            "Custom Application: In house developed software that stands alone, but may integrate into / with other software.",
+            "Heavily Modified COTS: Full source code customization where the software was modified to fit existing business processes. Modifications include custom integrations and extensions through system changes, bolt ons, and configurations.",
+            "Partially Modified COTS: Software has been moderately modified which may include bolt ons , modifications to tables, forms and reports, use of code exits, extensions, and vendor permitted customization of vendor provisioned source code.",
+            "Unmodified COTS: 'Turn key' software is used as is, where vendor supplied predefined configuration options and reporting extensions are used. No source code customization or bolt ons have been used for implementation."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "Unmodified COTS"
+            },
+            {
+              "label": "Partially Modified COTS"
+            },
+            {
+              "label": "Heavily Modified COTS"
+            },
+            {
+              "label": "Custom Application"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "architecture_23",
+          "number": 23,
+          "category": "Target Service",
+          "prompt": "What type of technology service will this system use in the future? If no plans, please choose N/A.",
+          "explanation": [
+            "Infrastructure as a Service (IaaS): The capability provided to the consumer is to provision processing, storage, networks, and other fundamental computing resources where the consumer is able to deploy and run arbitrary software, which can include operating systems and applications. The consumer does not manage or control the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications; and possibly limited control of select networking components (e.g., host firewalls).",
+            "Platform as a Service (PaaS): The capability provided to the consumer is to deploy onto the cloud infrastructure consumer-created or acquired applications created using programming languages, libraries, services, and tools supported by the provider. The consumer does not manage or control the underlying cloud infrastructure including network, servers, operating systems, or storage, but has control over the deployed applications and possibly configuration settings for the application-hosting environment.",
+            "Software as a Service (SaaS): The capability provided to the consumer is to use the provider’s applications running on a cloud infrastructure. The applications are accessible from various client devices through either a thin client interface, such as a web browser (e.g., web-based email), or a program interface. The consumer does not manage or control the underlying cloud infrastructure including network, servers, operating systems, storage, or even individual application capabilities, with the possible exception of limited user-specific application configuration settings."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "Infrastructure as a Service"
+            },
+            {
+              "label": "Platform as a Service"
+            },
+            {
+              "label": "Software as a Service"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cost",
+      "title": "Cost",
+      "description": "Contains questions that should be answered by the business POC(s).",
+      "questions": [
+        {
+          "key": "cost_1",
+          "number": 1,
+          "category": "Support Labor",
+          "prompt": "What are the annual costs required to support and maintain this system?",
+          "explanation": [
+            "For the prior fiscal year, please consider support labor / FTE required for:",
+            "- Routine maintenance and support, break / fix, patch and upgrade (internal and contracted)",
+            "- Shared support that can be reasonably allocated to this system (e.g., service desk, monitoring, deployment)",
+            "- Hardware and infrastructure support that can be reasonably allocated to this system",
+            "Please do NOT include development and enhancement FTE."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "0"
+            },
+            {
+              "label": "$1 - $50k (~1/4 FTE)"
+            },
+            {
+              "label": "$50k - $500k (~2 FTE)"
+            },
+            {
+              "label": "$500k - $1m (~4 FTE)"
+            },
+            {
+              "label": "$1m - $2m (~6 FTE)"
+            },
+            {
+              "label": "$2m - $5m (~15 FTE)"
+            },
+            {
+              "label": "$5m - $10m (~30 FTE)"
+            },
+            {
+              "label": "> $10m"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "cost_2",
+          "number": 2,
+          "category": "Enhancement Labor",
+          "prompt": "What are the annual costs required to enhance this system?",
+          "explanation": [
+            "For the prior fiscal year, please consider development labor / FTE required to:",
+            "- Design, develop, and implement new functionality",
+            "- Design, develop, and improve existing functionality",
+            "- Perform major upgrades that involve new functional modules and capital expenses"
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "0"
+            },
+            {
+              "label": "$1 - $50k (~1/4 FTE)"
+            },
+            {
+              "label": "$50k - $500k (~2 FTE)"
+            },
+            {
+              "label": "$500k - $1m (~4 FTE)"
+            },
+            {
+              "label": "$1m - $2m (~6 FTE)"
+            },
+            {
+              "label": "$2m - $5m (~15 FTE)"
+            },
+            {
+              "label": "$5m - $10m (~30 FTE)"
+            },
+            {
+              "label": "> $10m"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        },
+        {
+          "key": "cost_3",
+          "number": 3,
+          "category": "Licenses",
+          "prompt": "What are the annual software and hardware license/maintenance fees for this system?",
+          "explanation": [
+            "For the prior fiscal year, please consider all annual hardware and software license and maintenance fees including the system software, application server, database server, and other infrastructure that can be reasonably allocated to this system.",
+            "Please do NOT include initial license fees, client/end point hardware licenses or network telephony that have negligible impact."
+          ],
+          "inputType": "select",
+          "required": false,
+          "choices": [
+            {
+              "label": "0"
+            },
+            {
+              "label": "$50k - $200k"
+            },
+            {
+              "label": "$200k - $500k"
+            },
+            {
+              "label": "$500k - $1m"
+            },
+            {
+              "label": "$1m - $2m"
+            },
+            {
+              "label": "$2m - $5m"
+            },
+            {
+              "label": "> $5m"
+            },
+            {
+              "label": "Don’t Know / NA"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

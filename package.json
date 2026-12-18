@@ -25,7 +25,8 @@
     "test": "ng test",
     "test:mcp": "node --test mcp/test/",
     "lint": "ng lint",
-    "e2e": "ng e2e"
+    "e2e": "ng e2e",
+    "test:api": "node --test api/test/"
   },
   "author": "IDRA - Enterprise Architecture Group",
   "dependencies": {

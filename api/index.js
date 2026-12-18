@@ -19,6 +19,7 @@ const search = require(routesPath + "search.routes");
 const serviceCategory = require(routesPath + "website-service-category.routes");
 const system = require(routesPath + "systems.routes");
 const sysTIME = require(routesPath + "systime.routes");
+const systemLifecycle = require(routesPath + "system-lifecycle.routes");
 const techCatalogImport = require(routesPath + "tech-catalog-import.routes");
 const techCatalog = require(routesPath + "tech-catalog.routes");
 const websites = require(routesPath + "websites.routes");
@@ -44,6 +45,7 @@ router.use((req, res, next) => {
   if (req.method === 'GET') {
     const noCachePaths = [
       '/it_standards',
+      '/system_lifecycle',
     ];
     const isNoCache = noCachePaths.some(p => req.path.startsWith(p));
     if (isNoCache) {
@@ -86,6 +88,7 @@ router.use("/search", search);
 router.use("/website_service_category", serviceCategory);
 router.use("/systems", system);
 router.use("/system_time", sysTIME);
+router.use("/system_lifecycle", systemLifecycle);
 router.use("/tech_catalog_import", techCatalogImport);
 router.use("/tech_catalog", techCatalog);
 router.use("/websites", websites);

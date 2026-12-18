@@ -1,0 +1,221 @@
+@if (isDataReady && loadError) {
+  <div class="lifecycle-page">
+    <div class="alert alert-danger" role="alert">{{loadError}}</div>
+    <button type="button" class="btn btn-outline-primary btn-sm" (click)="goBackToSystem()">Back to business system</button>
+  </div>
+}
+
+@if (isDataReady && !loadError && detailsData) {
+  <div class="lifecycle-page">
+    <div class="breadcrumb-container">
+      <app-breadcrumb>
+        <span currentPageName>{{title}}</span>
+      </app-breadcrumb>
+    </div>
+
+    <header class="page-header">
+      <div>
+        <h1>{{title}}</h1>
+        <p class="meta">
+          FY{{fiscalYear}}
+          @if (saved) {
+            · <span class="status-pill" [class.submitted]="isSubmitted">{{saved.status}}</span>
+            · Last saved by {{saved.updatedBy}} on {{saved.updatedDate | date: 'medium'}}
+          } @else {
+            · Not started
+          }
+        </p>
+      </div>
+      <button type="button" class="btn btn-link btn-sm" (click)="goBackToSystem()">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to business system
+      </button>
+    </header>
+
+    @if (!access.signedIn) {
+      <div class="access-banner" role="note">
+        <i class="fas fa-lock" aria-hidden="true"></i>
+        <span>You are viewing this questionnaire read-only. This system's points of contact can sign in to answer it.</span>
+        <button type="button" class="btn btn-primary btn-sm" (click)="signIn()">Sign in</button>
+      </div>
+    } @else if (!canEdit) {
+      <div class="access-banner" role="note">
+        <i class="fas fa-lock" aria-hidden="true"></i>
+        <span>
+          Only this system's points of contact (System Owner, ISSO, ISSM, Technical POC, Business POC, Authorizing Official, or Data Steward) can answer this questionnaire.
+          You're signed in as {{access.email}}. Contact <a [href]="'mailto:' + contactEmail">{{contactEmail}}</a> if you should have access.
+        </span>
+      </div>
+    } @else {
+      <div class="access-banner editable" role="note">
+        <i class="fas fa-user-check" aria-hidden="true"></i>
+        <span>
+          Signed in as {{access.email}}
+          @if (access.roles.length) { ({{access.roles.join(', ')}}) } @else if (access.isAdmin) { (EA administrator) }.
+          Save your progress at any time and come back to finish it. All of this system's POCs share one questionnaire.
+        </span>
+      </div>
+    }
+
+    <section class="summary-bar" aria-label="Current TIME analysis results">
+      <div class="summary-item">
+        <span class="label">Business Score</span>
+        <span class="value">{{scoreText(scoreSummary.businessScore)}}</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Technical Score</span>
+        <span class="value">{{scoreText(scoreSummary.technicalScore)}}</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">TIME Quadrant</span>
+        <span class="value quadrant" [ngClass]="quadrantClass()">{{scoreSummary.timeQuadrant}}</span>
+      </div>
+      <div class="summary-item progress-item">
+        <span class="label">Required answered · {{scoreSummary.overallPercent}}%</span>
+        <div class="progress" role="progressbar" [attr.aria-valuenow]="scoreSummary.overallPercent" aria-valuemin="0" aria-valuemax="100"
+          [attr.aria-label]="'Required questions answered: ' + scoreSummary.overallPercent + '%'">
+          <div class="progress-bar" [style.width.%]="scoreSummary.overallPercent"></div>
+        </div>
+      </div>
+      @if (canEdit) {
+        <div class="summary-actions">
+          @if (isDirty) {
+            <span class="unsaved">Unsaved changes</span>
+          }
+          <button type="button" class="btn btn-outline-primary btn-sm" [disabled]="isSaving || !isDirty" (click)="save(false)">
+            {{isSaving ? 'Saving…' : (isSubmitted ? 'Save changes' : 'Save draft')}}
+          </button>
+          @if (!isSubmitted) {
+            <button type="button" class="btn btn-primary btn-sm" [disabled]="isSaving" (click)="save(true)">Submit</button>
+          }
+        </div>
+      }
+    </section>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger alert-compact" role="alert">{{errorMessage}}</div>
+    }
+    @if (statusMessage) {
+      <div class="alert alert-success alert-compact" role="status">{{statusMessage}}</div>
+    }
+
+    <nav class="section-tabs" aria-label="Questionnaire sections">
+      <button type="button" [class.active]="activeTab === generalTab" [attr.aria-current]="activeTab === generalTab ? 'page' : null"
+        (click)="selectTab(generalTab)">
+        {{general.title}}
+      </button>
+      @for (section of sections; track section.key) {
+        <button type="button" [class.active]="activeTab === section.key" [attr.aria-current]="activeTab === section.key ? 'page' : null"
+          (click)="selectTab(section.key)">
+          {{section.title}}
+          <span class="tab-count" [class.complete]="isSectionComplete(section)">{{sectionProgress(section)}}</span>
+        </button>
+      }
+    </nav>
+
+    <fieldset class="section-body" [disabled]="!canEdit">
+      @if (activeTab === generalTab) {
+        <p class="section-intro">{{general.description}}</p>
+        @for (paragraph of instructions; track $index) {
+          <p class="section-intro">{{paragraph}}</p>
+        }
+        <p class="section-intro">
+          Corrections entered here are saved with this questionnaire only; they don't change the business system's record in GEAR.
+        </p>
+
+        <div class="general-table" role="table" aria-label="System information to validate">
+          <div class="general-row general-head" role="row">
+            <span role="columnheader">Field</span>
+            <span role="columnheader">Current GEAR value</span>
+            <span role="columnheader">Correction (optional)</span>
+            <span role="columnheader">Comments (optional)</span>
+          </div>
+          @for (field of general.fields; track field.key) {
+            <div class="general-row" role="row">
+              <label role="rowheader" [for]="field.key">{{field.label}}</label>
+              <span role="cell" class="source">{{sourceValue(field)}}</span>
+              <span role="cell">
+                <input class="form-control form-control-sm" [id]="field.key" [name]="field.key" type="text"
+                  [(ngModel)]="answers[field.key].response" (ngModelChange)="onAnswerChange()">
+              </span>
+              <span role="cell">
+                <input class="form-control form-control-sm" [id]="field.key + '_comments'" [name]="field.key + '_comments'" type="text"
+                  [attr.aria-label]="field.label + ' comments'"
+                  [(ngModel)]="answers[field.key].additionalComments" (ngModelChange)="onAnswerChange()">
+              </span>
+            </div>
+          }
+        </div>
+      }
+
+      @if (activeSection; as section) {
+        <p class="section-intro">
+          {{section.description}}
+          @if (section.key !== 'cost' && !isSectionComplete(section)) {
+            Questions marked <span class="required-mark">*</span> are required to calculate the TIME scores.
+          }
+        </p>
+
+        @for (question of section.questions; track question.key) {
+          <article class="question" [class.missing]="showRequiredErrors && isQuestionMissing(question)">
+            <div class="question-main">
+              <div class="question-title">
+                <span class="number">{{question.number}}</span>
+                <div>
+                  <span class="category">{{question.category}}</span>
+                  <label class="prompt" [for]="question.key + '_response'">
+                    {{question.prompt}}
+                    @if (question.required) {
+                      <span class="required-mark" aria-hidden="true">*</span>
+                      <span class="sr-only">(required)</span>
+                    }
+                  </label>
+                </div>
+              </div>
+
+              @if (question.inputType === 'select') {
+                <select class="form-select form-select-sm" [class.is-invalid]="showRequiredErrors && isQuestionMissing(question)"
+                  [id]="question.key + '_response'" [name]="question.key" [required]="question.required"
+                  [(ngModel)]="answers[question.key].response" (ngModelChange)="onAnswerChange()">
+                  <option [ngValue]="null">Select a response</option>
+                  @for (choice of question.choices; track choice.label) {
+                    <option [ngValue]="choice.label">{{choice.label}}</option>
+                  }
+                </select>
+                @if (showRequiredErrors && isQuestionMissing(question)) {
+                  <p class="field-error">Choose a response.</p>
+                }
+              } @else {
+                <input class="form-control form-control-sm year-input" [class.is-invalid]="isYearInvalid(question)"
+                  [id]="question.key + '_response'" [name]="question.key" type="text" maxlength="4" inputmode="numeric"
+                  placeholder="YYYY" [(ngModel)]="answers[question.key].response" (ngModelChange)="onAnswerChange()">
+                @if (isYearInvalid(question)) {
+                  <p class="field-error">Enter a 4-digit year.</p>
+                }
+              }
+
+              <textarea class="form-control form-control-sm comments" rows="2" [id]="question.key + '_comments'" [name]="question.key + '_comments'"
+                [attr.aria-label]="'Question ' + question.number + ' additional comments'" placeholder="Additional comments (optional)"
+                [(ngModel)]="answers[question.key].additionalComments" (ngModelChange)="onAnswerChange()"></textarea>
+            </div>
+
+            @if (question.explanation.length) {
+              <aside class="question-explanation" [attr.aria-label]="'Response explanation for question ' + question.number">
+                <span class="explanation-title">Response Explanation</span>
+                <ul>
+                  @for (line of explanationLines(question); track $index) {
+                    <li [class.selected]="isSelectedExplanation(question, line)">
+                      @if (line.term) {
+                        <strong>{{line.term}}:</strong>
+                      }
+                      {{line.text}}
+                    </li>
+                  }
+                </ul>
+              </aside>
+            }
+          </article>
+        }
+      }
+    </fieldset>
+  </div>
+}

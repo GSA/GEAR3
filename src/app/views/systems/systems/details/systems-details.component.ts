@@ -292,7 +292,9 @@ export class SystemsDetailsComponent implements OnInit {
   }
 
   public onTimeButtonClick(): void {
-    window.open(this.detailsData.TIME_URL, '_blank');
+    this.router.navigate(['/systems_lifecycle', this.detailsData.ID], {
+      queryParams: { fromPrevious: this.detailsData.Name }
+    });
   }
 
   public getTooltip (name: string): string {
