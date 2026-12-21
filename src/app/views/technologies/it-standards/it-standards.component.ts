@@ -371,41 +371,47 @@ export class ItStandardsComponent implements OnInit {
       //   formatter: this.sharedService.dateFormatter,
       //  titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'Software End of Life Date')
       // },
-       {
+      {
         field: 'AlsoKnownAs',
         header: 'Also Known As',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'Previously Known As')
       },{
         field: 'StandardType',
         header: 'Standard Type',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'Standard Type')
       },{
         field: 'ComplianceStatus',
         header: '508 Compliance',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, '508 Compliance')
       }, {
         field: 'ExceptionLink',
         header: '508 Exception Link',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, '508 Exception Link')
       }, {
         field: 'POC',
         header: 'POC',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'POC')
       }, {
         field: 'POCorg',
         header: 'POC Org',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'POC Org')
       },
       {
@@ -413,6 +419,7 @@ export class ItStandardsComponent implements OnInit {
         header: 'Comments',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         formatter: this.sharedService.formatDescription,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'Comments')
       }, /*{
@@ -432,6 +439,7 @@ export class ItStandardsComponent implements OnInit {
         header: 'FedRAMP',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         formatter: this.YesNo,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'FedRAMP')
       }, {
@@ -439,6 +447,7 @@ export class ItStandardsComponent implements OnInit {
         header: 'Open Source',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         formatter: this.YesNo,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'Open Source')
       },{
@@ -446,12 +455,14 @@ export class ItStandardsComponent implements OnInit {
         header: 'Requested Item (RITM)',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'Requested Item (RITM)')
       }, {
         field: 'OperatingSystems',
         header: 'Operating Systems',
         isSortable: false,
         showColumn: false,
+        searchable: true,
         formatter: this.sharedService.csvFormatter,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'Operating Systems')
       },
@@ -460,6 +471,7 @@ export class ItStandardsComponent implements OnInit {
         header: 'App Bundle Ids',
         isSortable: false,
         showColumn: false,
+        searchable: true,
         formatter: this.sharedService.csvFormatter,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'App Bundle Ids')
       },
@@ -468,18 +480,21 @@ export class ItStandardsComponent implements OnInit {
         header: 'Conditions/Restrictions',
         isSortable: false,
         showColumn: false,
+        searchable: true,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'ConditionsRestrictions')
       }, {
         field: 'CriticalReview',
         header: 'Critical Software Review Results',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'Critical Software Review Results')
       }, {
         field: 'CSCRMReview',
         header: 'C-SCRM Review Results',
         isSortable: true,
         showColumn: false,
+        searchable: true,
         hideFromPicker: true,
         titleTooltip: this.sharedService.getTooltip(this.attrDefinitions, 'C-SCRM Review Results')
       }];
