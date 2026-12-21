@@ -49,6 +49,7 @@ import { OperatingSystem } from '@api/models/operating-systems.model';
 import { AppBundle } from '@api/models/it-standards-app-bundle.model';
 import { CloudAdoptionRate } from '@api/models/cloud-adoption-rate.model';
 import { TRM } from '@api/models/trm.model';
+import { ITBricks } from '@api/models/it-bricks.model';
 
 @Injectable({
   providedIn: 'root',
@@ -1169,6 +1170,18 @@ export class ApiService {
     return this.http
       .get<ITStandards[]>(this.trmUrl + '/get/relatedITStandards/' + String(id))
       .pipe(catchError(this.handleError<ITStandards[]>('GET TRMs', [])));
+  }
+
+  public getITBricks(): Observable<ITBricks> {
+    return this.http
+      .get<ITBricks>(this.trmUrl + '/it_bricks')
+      .pipe(catchError(this.handleError<ITBricks>('GET IT Bricks', { statuses: [], blueprints: [] })));
+  }
+
+  public getITBricksRelatedITStandards(id: number): Observable<ITStandards[]> {
+    return this.http
+      .get<ITStandards[]>(this.trmUrl + '/it_bricks/relatedITStandards/' + String(id))
+      .pipe(catchError(this.handleError<ITStandards[]>('GET IT Bricks Related IT Standards', [])));
   }
 
   public getITStandardsRelatedTRM(id: number): Observable<TRM[]> {

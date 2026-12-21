@@ -44,6 +44,7 @@ router.use((req, res, next) => {
   if (req.method === 'GET') {
     const noCachePaths = [
       '/it_standards',
+      '/trm/it_bricks',
     ];
     const isNoCache = noCachePaths.some(p => req.path.startsWith(p));
     if (isNoCache) {

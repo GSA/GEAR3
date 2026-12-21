@@ -46,6 +46,7 @@ export class SidebarV2Component {
     { text: 'Technology Category Model', route: '/tech_categories_model' },
     { text: 'IT Bricks', route: '/it_bricks' },
     { text: 'IT Bricks (Executive)', route: '/it_bricks_executive' },
+    { text: 'IT Bricks (Dynamic)', route: '/it_bricks_dynamic' },
     { text: 'IT Standards Approval Process', href: 'https://sites.google.com/a/gsa.gov/it_standards/software-approvals#h.vioogtbleinq', icon: 'fas fa-external-link-alt' }
   ];
   public enterpriseArchitectureChildren: SidebarButtonChild[] = [

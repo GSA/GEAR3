@@ -10,6 +10,8 @@ import { TechCategoriesComponent } from './tech-categories/tech-categories.compo
 import { TechCategoriesDetailsComponent } from './tech-categories/details/tech-categories-details.component';
 import { TechCategoriesModelComponent } from './tech-categories-model/tech-categories-model.component';
 import { ItBricksComponent } from './it-bricks/it-bricks.component';
+import { ItBricksDynamicComponent } from './it-bricks-dynamic/it-bricks-dynamic.component';
+import { ItBricksDynamicDetailsComponent } from './it-bricks-dynamic/details/it-bricks-dynamic-details.component';
 
 const routes: Routes = [
   { path: 'it_standards', component: ItStandardsComponent, title: 'IT Standards' },
@@ -21,6 +23,8 @@ const routes: Routes = [
   { path: 'it_standards_manager/:standardID', component: ItStandardsManagerComponent, title: 'IT Standard Manager' },
   { path: 'it_bricks', component: ItBricksComponent, title: 'IT Bricks', data: { title: 'IT Bricks', bricksSrc: '/assets/it-bricks/it-bricks.html' } },
   { path: 'it_bricks_executive', component: ItBricksComponent, title: 'IT Bricks (Executive)', data: { title: 'IT Bricks (Executive)', bricksSrc: '/assets/it-bricks/it-bricks-executive.html' } },
+  { path: 'it_bricks_dynamic', component: ItBricksDynamicComponent, title: 'IT Bricks (Dynamic)' },
+  { path: 'it_bricks_dynamic/:techCatID', component: ItBricksDynamicDetailsComponent, title: 'IT Bricks Category' },
   { path: 'tech_categories', component: TechCategoriesComponent, title: 'Technology Categories' },
   { path: 'tech_categories/:techCatID', component: TechCategoriesDetailsComponent, title: 'Technology Category' },
   { path: 'tech_categories_model', component: TechCategoriesModelComponent, title: 'Technology Categories Model' },
@@ -36,6 +40,8 @@ const routes: Routes = [
     TechCategoriesDetailsComponent,
     TechCategoriesModelComponent,
     ItBricksComponent,
+    ItBricksDynamicComponent,
+    ItBricksDynamicDetailsComponent,
   ],
   imports: [
     SharedModule,

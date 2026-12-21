@@ -1,0 +1,80 @@
+<div class="it-bricks-dynamic">
+  <div class="bricks-title-container">
+    <h2>IT Bricks</h2>
+    <app-page-help-button></app-page-help-button>
+  </div>
+  <p class="bricks-intro">
+    IT Bricks guide technology decisions by showing GSA's recommended building blocks, grouped by Technology Reference Model
+    domain (blueprint), area (wall), and category. Each brick rolls up the Approved and Pilot IT Standards for one product.
+    Select a brick to see its category and associated IT Standards.
+  </p>
+
+  @if (isDataReady) {
+    @if (blueprints.length) {
+      <div class="legend" role="list" aria-label="Bricks status legend">
+        <b>Status:</b>
+        @for (s of statuses; track s.Id) {
+          <span class="legend-item" role="listitem" [pTooltip]="s.Description" tooltipPosition="bottom">
+            <i class="dot" [ngClass]="statusClass(s.Keyname)"></i>{{ s.Keyname === 'Preferred' ? '★ ' : '' }}{{ s.Keyname }}
+          </span>
+        }
+      </div>
+
+      <div class="toolbar" role="group" aria-label="Filter bricks">
+        <span>Show:</span>
+        <button type="button" [class.active]="filter === 'all'" [attr.aria-pressed]="filter === 'all'" (click)="setFilter('all')">All</button>
+        <button type="button" [class.active]="filter === 'preferred'" [attr.aria-pressed]="filter === 'preferred'" (click)="setFilter('preferred')">Preferred only</button>
+        <button type="button" [class.active]="filter === 'nocontain'" [attr.aria-pressed]="filter === 'nocontain'" (click)="setFilter('nocontain')">Hide containment</button>
+      </div>
+
+      <div class="tabbar" role="tablist" aria-label="Blueprints">
+        @for (bp of blueprints; track bp.id) {
+          <button type="button" role="tab" class="tab" [class.active]="bp.id === selectedBlueprint?.id"
+            [attr.aria-selected]="bp.id === selectedBlueprint?.id" (click)="selectBlueprint(bp)">{{ bp.name }}</button>
+        }
+      </div>
+
+      @if (selectedBlueprint; as bp) {
+        <div class="bp-head" role="tabpanel">
+          <div class="kicker">IT Bricks Blueprint</div>
+          <h3>{{ bp.name }}</h3>
+          <div class="sub">{{ bp.walls.length }} {{ bp.walls.length === 1 ? 'wall' : 'walls' }} · {{ bp.brickCount }} product {{ bp.brickCount === 1 ? 'brick' : 'bricks' }}</div>
+        </div>
+
+        <div class="walls">
+          @for (wall of bp.walls; track wall.id) {
+            <section class="wall" [attr.aria-label]="wall.name">
+              <div class="wall-head">
+                <span class="wall-name">{{ wall.name }}</span>
+                <span class="wall-meta">{{ wall.brickCount }} {{ wall.brickCount === 1 ? 'brick' : 'bricks' }}</span>
+              </div>
+              @for (cat of wall.categories; track cat.id) {
+                <button type="button" class="subgroup" (click)="openCategory(cat)" [attr.aria-label]="'View ' + cat.name + ' category'">
+                  {{ cat.name }} <span class="sg-n">{{ cat.bricks.length }}</span>
+                </button>
+                <div class="course">
+                  @for (brick of visibleBricks(cat); track brick.name + brick.statusId) {
+                    <button type="button" class="brick" [ngClass]="statusClass(brick.status)" [title]="brickTooltip(brick)"
+                      (click)="openCategory(cat, brick)" [attr.aria-label]="brick.name + ', ' + brick.status + ', ' + brick.standards.length + ' IT standards'">
+                      <span class="bname">{{ brick.name }}</span>
+                      @if (brick.standards.length > 1) {
+                        <span class="bc">{{ brick.standards.length }}</span>
+                      }
+                      <span class="sband">{{ brick.status === 'Preferred' ? '★ ' : '' }}{{ brick.status }}</span>
+                    </button>
+                  } @empty {
+                    <span class="gap-label">No bricks match the current filter.</span>
+                  }
+                </div>
+              }
+            </section>
+          }
+        </div>
+      }
+    } @else {
+      <div class="empty-state">No IT standards have been assigned an IT Bricks status yet.</div>
+    }
+  } @else {
+    <div class="loading" aria-live="polite">Loading IT Bricks…</div>
+  }
+</div>

@@ -32,6 +32,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   tech_categories_model:    { section: 'Technologies',     listName: 'Technology Categories Model',          listRoute: '/tech_categories_model' },
   it_bricks:                { section: 'Technologies',     listName: 'IT Bricks',                            listRoute: '/it_bricks' },
   it_bricks_executive:      { section: 'Technologies',     listName: 'IT Bricks (Executive)',                listRoute: '/it_bricks_executive' },
+  it_bricks_dynamic:        { section: 'Technologies',     listName: 'IT Bricks (Dynamic)',                  listRoute: '/it_bricks_dynamic' },
 };
 
 @Component({

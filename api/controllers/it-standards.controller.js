@@ -131,12 +131,7 @@ exports.update = (req, res) => {
       }
 
       // Update Categories
-      query += removeSavedCategories(techId);
-      if(data.itStandCategory && data.itStandCategory.length > 0) {
-        data.itStandCategory.forEach(c => {
-          query += saveCategories(techId, c);
-        });
-      }
+      query += syncCategories(techId, data.itStandCategory);
 
       // Update Deployment Types
       query += removeSavedDeploymentTypes(techId);
@@ -221,12 +216,7 @@ exports.createAdvanced = (req, res) => {
       }
 
       // Update Categories
-      query += removeSavedCategories(techId);
-      if(data.itStandCategory && data.itStandCategory.length > 0) {
-        data.itStandCategory.forEach(c => {
-          query += saveCategories(techId, c);
-        });
-      }
+      query += syncCategories(techId, data.itStandCategory);
 
       // Update Deployment Types
       query += removeSavedDeploymentTypes(techId);
@@ -323,15 +313,22 @@ exports.getAppBundles = (req, res) => {
   res = ctrl.sendQuery(query, 'App Bundles', res, null, [req.params.id]);
 }
 
-// Remove and Save Categories
-function removeSavedCategories(techId) {
-  return `DELETE FROM zk_technology_TRM WHERE obj_technology_Id=${escape(techId)};`;
-}
-function saveCategories(techId, categoryId) {
-  // The root "Technical Reference Model (TRM)" node (level 0) must never be assigned
-  return `INSERT INTO zk_technology_TRM (obj_TRM_Id, obj_technology_Id)
+// Sync Categories
+// Only removes unselected categories and inserts new ones, so existing zk_technology_TRM rows
+// (and their obj_technology_bricks_status_Id) survive an IT Standard save.
+function syncCategories(techId, categoryIds) {
+  const ids = [...new Set((categoryIds || []).map(Number).filter(id => Number.isInteger(id)))];
+  let query = `DELETE FROM zk_technology_TRM WHERE obj_technology_Id=${escape(techId)}` +
+    (ids.length ? ` AND obj_TRM_Id NOT IN (${escape(ids)});` : ';');
+  ids.forEach(categoryId => {
+    // The root "Technical Reference Model (TRM)" node (level 0) must never be assigned
+    query += `INSERT INTO zk_technology_TRM (obj_TRM_Id, obj_technology_Id)
     SELECT Technology_Category_Id, ${escape(techId)} FROM obj_TRM
-    WHERE Technology_Category_Id = ${escape(categoryId)} AND TRM_Level <> '0';`;
+    WHERE Technology_Category_Id = ${escape(categoryId)} AND TRM_Level <> '0'
+      AND NOT EXISTS (SELECT 1 FROM zk_technology_TRM
+        WHERE obj_TRM_Id = ${escape(categoryId)} AND obj_technology_Id = ${escape(techId)});`;
+  });
+  return query;
 }
 
 // Remove and Save POCs

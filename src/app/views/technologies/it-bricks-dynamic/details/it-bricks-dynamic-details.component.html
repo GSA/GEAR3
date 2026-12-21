@@ -1,0 +1,73 @@
+@if (isDataReady) {
+  @if (detailsData) {
+    <div class="bricks-details-container">
+      <div class="breadcrumb-container">
+        <app-breadcrumb>
+          <span currentPageName>{{ detailsData.Name }}</span>
+        </app-breadcrumb>
+      </div>
+      <div class="title-container">
+        <span class="title">{{ detailsData.Name }}</span>
+      </div>
+
+      <div class="data-wrapper">
+        <div class="data">
+          <label class="data-label">
+            <span [pTooltip]="getTooltip('Domain')" [escape]="false" role="tooltip">Blueprint (Domain) <i class="fas fa-info-circle"></i></span>
+          </label>
+          <span>{{ detailsData.Domain || 'N/A' }}</span>
+        </div>
+        <div class="data">
+          <label class="data-label">
+            <span [pTooltip]="getTooltip('Area')" [escape]="false" role="tooltip">Wall (Area) <i class="fas fa-info-circle"></i></span>
+          </label>
+          <span>{{ detailsData.Area || 'N/A' }}</span>
+        </div>
+        <div class="data-full">
+          <label class="data-label">
+            <span [pTooltip]="getTooltip('Description')" [escape]="false" role="tooltip">Description <i class="fas fa-info-circle"></i></span>
+          </label>
+          <span>{{ detailsData.Description || 'N/A' }}</span>
+        </div>
+        <div class="data-full">
+          <a class="category-link" [routerLink]="['/tech_categories', detailsData.Id]">View full technology category (all statuses)</a>
+        </div>
+      </div>
+
+      @if (bricks.length) {
+        <div class="sub-content">
+          <span class="sub-header">Bricks</span>
+          <div class="brick-chips" role="group" aria-label="Filter IT standards by brick">
+            <button type="button" class="chip" [class.active]="!selectedBrick" [attr.aria-pressed]="!selectedBrick" (click)="selectBrick(null)">
+              All Approved &amp; Pilot standards <span class="count">{{ standards.length }}</span>
+            </button>
+            @for (b of bricks; track b.name + b.status) {
+              <button type="button" class="chip" [ngClass]="statusClass(b.status)" [class.active]="selectedBrick === b.name"
+                [attr.aria-pressed]="selectedBrick === b.name" (click)="selectBrick(b.name)">
+                <i class="dot"></i>{{ b.name }} · {{ b.status }} <span class="count">{{ b.count }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+      <div class="sub-content">
+        <span class="sub-header">
+          {{ selectedBrick ? selectedBrick + ' — IT Standards' : 'Associated IT Standards (Approved & Pilot)' }}
+        </span>
+        @if (filteredStandards.length) {
+          <!-- app-table only reads localTableData on init, so it is re-created whenever the brick filter changes -->
+          @if (showTable) {
+            <app-table visibleColumnStorageKey="it-bricks-related-tech" defaultSortField="Name" [localTableData]="filteredStandards" [isLocal]="true"
+              [tableCols]="tableCols" [showToolbar]="true" [showPagination]="true" reportStyle="neutral" tableType="technology"
+              [contextSystemName]="detailsData.Name" (rowClickEvent)="onRowClick($event)"></app-table>
+          }
+        } @else {
+          <span class="empty">No Approved or Pilot IT standards are associated with this category.</span>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="bricks-details-container"><span class="empty">Technology category not found.</span></div>
+  }
+}
