@@ -1,11 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DataDictionary } from '@api/models/data-dictionary.model';
 import { FISMA } from '@api/models/fisma.model';
+import { System } from '@api/models/systems.model';
+import { RelatedSystemsCols } from '@common/table-columns/related-systems';
+import { Column } from '@common/table-classes';
 import { ApiService } from '@services/apis/api.service';
 import { SharedService } from '@services/shared/shared.service';
 import { TableService } from '@services/tables/table.service';
 import { PreviousRouteService } from '@services/previous-route/previous-route.service';
+import { forkJoin } from 'rxjs';
 
 @Component({
     selector: 'fisma-details',
@@ -21,12 +25,17 @@ export class FismaDetailsComponent implements OnInit {
   public showAllFields: boolean = false;
   public isOverviewTabActive: boolean = true;
   public isPocTabActive: boolean = false;
+  public isSubsystemsTabActive: boolean = false;
+
+  public fismaSubsystemsData: System[] = [];
+  public relatedSystemsCols: Column[] = RelatedSystemsCols;
 
   public attrDefinitions = <DataDictionary[]>[];
   public systemsAttrDefinitions = <DataDictionary[]>[];
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private apiService: ApiService,
     private sharedService: SharedService,
     private tableService: TableService,
@@ -36,25 +45,29 @@ export class FismaDetailsComponent implements OnInit {
 
   public ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
+      this.isDataReady = false;
+      this.isOverviewTabActive = true;
+      this.isPocTabActive = false;
+      this.isSubsystemsTabActive = false;
+      this.fismaSubsystemsData = [];
+
       this.fismaId = +params.get('fismaID');
 
-      // Get FISMA system details
-      this.apiService.getOneFISMASys(this.fismaId).subscribe((data: any[]) => {
-        this.detailsData = data[0];
-        this.previousRouteService.setCurrentPageTitle(data[0].Name);
-        this.isDataReady = true;
-      });
-
-      // Get attribute definition list
-      this.apiService.getDataDictionaryByReportName('FISMA Systems Inventory')
-        .subscribe((data: DataDictionary[]) => {
-          this.attrDefinitions = data;
-      });
-
-      // The Business/Technical POC definitions live in the Business Systems report
-      this.apiService.getDataDictionaryByReportName('Business Systems')
-        .subscribe((data: DataDictionary[]) => {
-          this.systemsAttrDefinitions = data;
+      forkJoin([
+        this.apiService.getOneFISMASys(this.fismaId),
+        this.apiService.getSysSubsystems(this.fismaId),
+        this.apiService.getDataDictionaryByReportName('FISMA Systems Inventory'),
+        this.apiService.getDataDictionaryByReportName('Business Systems')
+      ]).subscribe({
+        next: ([fismaDetails, subsystems, dataDictionaryFISMA, dataDictionaryBS]) => {
+          this.detailsData = (fismaDetails as any[])[0];
+          this.previousRouteService.setCurrentPageTitle((fismaDetails as any[])[0].Name);
+          this.fismaSubsystemsData = subsystems as System[];
+          this.attrDefinitions = dataDictionaryFISMA as DataDictionary[];
+          this.systemsAttrDefinitions = dataDictionaryBS as DataDictionary[];
+        },
+        error: (err) => console.log('Failed to load page data', err),
+        complete: () => this.isDataReady = true
       });
     });
   }
@@ -99,14 +112,31 @@ export class FismaDetailsComponent implements OnInit {
       case 'overview':
         this.isOverviewTabActive = true;
         this.isPocTabActive = false;
+        this.isSubsystemsTabActive = false;
         break;
       case 'poc':
         this.isOverviewTabActive = false;
         this.isPocTabActive = true;
+        this.isSubsystemsTabActive = false;
+        break;
+      case 'subsystems':
+        this.isOverviewTabActive = false;
+        this.isPocTabActive = false;
+        this.isSubsystemsTabActive = true;
         break;
       default:
         break;
     }
+  }
+
+  public showSubsystemsTab(): boolean {
+    return this.fismaSubsystemsData?.length > 0;
+  }
+
+  public onSubsystemRowClick(data: System): void {
+    this.router.navigate(['/FISMA', data.ID], {
+      queryParams: { fromPrevious: this.detailsData.Name }
+    });
   }
 
   public pocFormatter(value: string): string {
