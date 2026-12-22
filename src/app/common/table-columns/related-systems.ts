@@ -1,5 +1,5 @@
 import { Column } from "@common/table-classes";
-import { pocStringNameFormatter } from "./column-formatters";
+import { pocStringNameFormatter, statusFormatter } from "./column-formatters";
 
 export const RelatedSystemsCols: Column[] = [
     {
@@ -28,6 +28,7 @@ export const RelatedSystemsCols: Column[] = [
         field: 'Status',
         header: 'Status',
         isSortable: true,
+        formatter: statusFormatter,
     },
     {
         field: 'BusOrg',
