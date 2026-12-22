@@ -58,13 +58,29 @@ exports.searchAll = (req, res) => {
         'Technology' AS \`GEAR_Type\`,
         'Technologies -> IT Standards List' AS \`GEAR_Type_Display\`,
         JSON_OBJECT('Vendor', tech.\`Vendor_Standard_Organization\`, 'Comments', tech.\`Comments\`) AS \`Other\`,
-        (MATCH(tech.\`softwareReleaseName\`, tech.\`Keyname\`) AGAINST (${searchKWSafe} IN BOOLEAN MODE) * 5) +
-        (MATCH(tech.\`Description\`) AGAINST (${searchKWSafe} IN BOOLEAN MODE)) AS \`relevance\`
+        GREATEST(
+            (MATCH(tech.\`softwareReleaseName\`, tech.\`Keyname\`) AGAINST (${searchKWSafe} IN BOOLEAN MODE) * 5) +
+            (MATCH(tech.\`Description\`) AGAINST (${searchKWSafe} IN BOOLEAN MODE)),
+            IF(EXISTS (
+                SELECT 1 FROM zk_technology_poc
+                INNER JOIN obj_ldap_poc AS tech_poc ON zk_technology_poc.obj_ldap_SamAccountName = tech_poc.SamAccountName
+                WHERE zk_technology_poc.obj_technology_Id = tech.Id
+                  AND (CONCAT(tech_poc.FirstName, ' ', tech_poc.LastName) LIKE CONCAT('%', ${searchKWSafe}, '%')
+                       OR tech_poc.Email LIKE CONCAT('%', ${searchKWSafe}, '%'))
+            ), 1, 0)
+        ) AS \`relevance\`
     FROM
         obj_technology AS tech
     LEFT JOIN obj_technology_status ON tech.obj_technology_status_Id = obj_technology_status.Id
     WHERE
         MATCH(tech.\`softwareReleaseName\`, tech.\`Keyname\`, tech.\`Description\`) AGAINST (${searchKWSafe} IN BOOLEAN MODE)
+        OR EXISTS (
+            SELECT 1 FROM zk_technology_poc
+            INNER JOIN obj_ldap_poc AS tech_poc ON zk_technology_poc.obj_ldap_SamAccountName = tech_poc.SamAccountName
+            WHERE zk_technology_poc.obj_technology_Id = tech.Id
+              AND (CONCAT(tech_poc.FirstName, ' ', tech_poc.LastName) LIKE CONCAT('%', ${searchKWSafe}, '%')
+                   OR tech_poc.Email LIKE CONCAT('%', ${searchKWSafe}, '%'))
+        )
 
     UNION
 
@@ -113,12 +129,18 @@ exports.searchAll = (req, res) => {
         'Website' AS \`GEAR_Type\`,
         'Business Systems -> GSA Websites' AS \`GEAR_Type_Display\`,
         '{}' AS \`Other\`,
-        (MATCH(web.\`domain\`) AGAINST (${searchKWSafe} IN BOOLEAN MODE) * 5) +
-        (MATCH(web.\`notes\`) AGAINST (${searchKWSafe} IN BOOLEAN MODE)) AS \`relevance\`
+        GREATEST(
+            (MATCH(web.\`domain\`) AGAINST (${searchKWSafe} IN BOOLEAN MODE) * 5) +
+            (MATCH(web.\`notes\`) AGAINST (${searchKWSafe} IN BOOLEAN MODE)),
+            IF(web.\`contact_email\` LIKE CONCAT('%', ${searchKWSafe}, '%')
+               OR web.\`site_owner_email\` LIKE CONCAT('%', ${searchKWSafe}, '%'), 1, 0)
+        ) AS \`relevance\`
     FROM
         gear_schema.obj_websites as web
     WHERE
         MATCH(web.\`domain\`, web.\`notes\`) AGAINST (${searchKWSafe} IN BOOLEAN MODE)
+        OR web.\`contact_email\` LIKE CONCAT('%', ${searchKWSafe}, '%')
+        OR web.\`site_owner_email\` LIKE CONCAT('%', ${searchKWSafe}, '%')
 
     UNION
 

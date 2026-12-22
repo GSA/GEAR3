@@ -541,7 +541,7 @@ export class TableComponent implements OnInit, OnChanges, OnDestroy {
   private applyPendingSearch(): boolean {
     const term = this.urlSearchTerm || this.tableSearchControl.value?.trim();
     if (term && this.originalTableData.length > 0) {
-      const searchableColumns = this.tableCols.filter(col => col.field && col.showColumn !== false);
+      const searchableColumns = this.tableCols.filter(col => col.field && (col.showColumn !== false || col.searchable === true));
 
       this.tableSearchControl.patchValue(term, { emitEvent: false });
 
@@ -573,7 +573,7 @@ export class TableComponent implements OnInit, OnChanges, OnDestroy {
     }
 
     const searchTerm = keyword.toLowerCase().trim();
-    const searchableColumns = this.tableCols.filter(col => col.field && col.showColumn !== false);
+    const searchableColumns = this.tableCols.filter(col => col.field && (col.showColumn !== false || col.searchable === true));
     const primaryColumn = this.getPrimarySearchColumn(searchableColumns);
 
     // Search within the filtered/tab-selected data (originalTableData), not all data

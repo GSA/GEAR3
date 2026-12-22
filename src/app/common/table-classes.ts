@@ -6,6 +6,7 @@ export interface Column {
   isSortable?: boolean,
   showColumn?: boolean,
   hideFromPicker?: boolean,
+  searchable?: boolean,
   class?: string,
   style?: { [key: string]: string },
   formatter?: Function,
