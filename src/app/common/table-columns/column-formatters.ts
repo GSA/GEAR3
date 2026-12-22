@@ -25,6 +25,13 @@ export function formatDescriptionLite(value: any) {
     else return '<span class="description-wrap-lite">' + value + "</span>";
 };
 
+export function statusFormatter(value: any) {
+    if (!value) return '-';
+    if (value === 'Active') return `<span class="status-badge-green">${value}</span>`;
+    if (value === 'Inactive') return `<span class="status-badge-red">${value}</span>`;
+    return `<span class="status-badge-yellow">${value}</span>`;
+};
+
 export function pocStringNameFormatter(value: any) {
     let names = [];
     let pocs = value.split(':')[1];  // Retrieve POC after colon

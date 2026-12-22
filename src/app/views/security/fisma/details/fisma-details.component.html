@@ -325,17 +325,17 @@
   </div>
 }
 @if (isSubsystemsTabActive && showSubsystemsTab()) {
-  <div class="tab-container">
-    <div class="overall-data-container">
-      <div class="main-data-container">
-        <div class="sub-content full-width">
-          <span class="sub-header">Subsystems</span>
-          <app-table visibleColumnStorageKey="fisma-related-subsystems" defaultSortField="Name" [localTableData]="fismaSubsystemsData" [isLocal]="true" [tableCols]="relatedSystemsCols" [showToolbar]="true" [showPagination]="true" reportStyle="neutral" (rowClickEvent)="onSubsystemRowClick($event)"></app-table>
+        <div class="tab-container">
+          <div class="overall-data-container">
+            <div class="main-data-container full-width">
+              <div class="sub-content full-width">
+                <span class="sub-header">Subsystems</span>
+                <app-table visibleColumnStorageKey="fisma-related-subsystems" defaultSortField="Status" [defaultSortOrder]="1" [localTableData]="fismaSubsystemsData" [isLocal]="true" [tableCols]="relatedSystemsCols" [showToolbar]="true" [showPagination]="true" reportStyle="neutral" (rowClickEvent)="onSubsystemRowClick($event)"></app-table>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-}
+      }
 </div>
 </div>
 }
