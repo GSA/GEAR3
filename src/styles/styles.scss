@@ -2,6 +2,31 @@
 @use "./typography.scss";
 @use "./filter-tabs.scss";
 
+// Global status badge classes used by table formatters (innerHTML)
+.status-badge-green {
+  padding: .4rem .75rem;
+  border-radius: 4px;
+  background-color: #EEF6EE;
+  color: #006100;
+  display: inline-block;
+}
+
+.status-badge-red {
+  padding: .4rem .75rem;
+  border-radius: 4px;
+  background-color: #FDE8EA;
+  color: #7A0019;
+  display: inline-block;
+}
+
+.status-badge-yellow {
+  padding: .4rem .75rem;
+  border-radius: 4px;
+  background-color: #FFEFD6;
+  color: #943600;
+  display: inline-block;
+}
+
 
 
 .p-multiselect-option.p-multiselect-option-selected{
