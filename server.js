@@ -591,7 +591,6 @@ if (process.env.POC_CSV_CRON) {
 
 // -------------------------------------------------------------------------------------------------
 // Function to load POC data every Wednesday at 5:00 AM ET from the csv file in scripts/pocs
-const { consoleTestResultHandler } = require('tslint/lib/test.js');
 if (process.env.POC_CRON) {
   cron.schedule(process.env.POC_CRON, async () => { //PRODUCTION
     await pocJobHandler.runPocJob();
